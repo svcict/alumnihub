@@ -852,6 +852,26 @@ body{color:var(--c-ink)}
 .tab.is-on .tab-ic{background:var(--c-primary-tint)}
 .tab:focus-visible{outline:2px solid var(--c-primary);outline-offset:-2px;border-radius:10px}
 .tab-badge{position:absolute;top:0;left:calc(50% + 10px);background:var(--c-secondary);color:#fff;font-size:.62rem;font-weight:700;line-height:1.45;border-radius:10px;padding:0 6px;min-width:18px;text-align:center}
+/* ── PHONE SEARCH SCREEN ─────────────────────────────────── */
+.search-sheet{position:fixed;inset:0;z-index:700;background:#fff;display:flex;flex-direction:column}
+.search-sheet[hidden]{display:none}
+body.sheet-open{overflow:hidden}
+.sheet-bar{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--c-border);padding-top:calc(14px + env(safe-area-inset-top,0px))}
+.sheet-field{flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:var(--c-bg);border:1.5px solid var(--c-border-2);border-radius:10px;padding:0 12px}
+.sheet-field:focus-within{border-color:var(--c-primary);box-shadow:0 0 0 3px rgba(3,34,177,.15)}
+.sheet-field input{flex:1;min-width:0;border:none;outline:none;background:transparent;font-family:var(--font);font-size:16px;color:var(--c-ink);padding:12px 0}
+.sheet-cancel{background:none;border:none;font-family:var(--font);font-size:.95rem;font-weight:700;color:var(--c-primary);padding:10px 4px;cursor:pointer}
+.sheet-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px 0 calc(24px + env(safe-area-inset-bottom,0px))}
+.sheet-hint{padding:12px 16px}
+.sheet-hint .ss-group-h{padding:0 0 10px}
+.sheet-chips{display:flex;flex-wrap:wrap;gap:8px}
+.sheet-chip{font-family:var(--font);font-size:.88rem;font-weight:600;color:var(--c-primary);background:var(--c-primary-tint);border:none;border-radius:20px;padding:8px 14px;cursor:pointer}
+.sheet-results .ss-group{padding:8px 0}
+.sheet-results .ss-item{padding:12px 16px}
+.sheet-results .ss-item-title{font-size:.98rem}
+.sheet-results .ss-empty{padding:16px}
+@media(max-width:768px){body.kb-open .tabbar{display:none}}
+@media(max-width:768px){.hs-field input,.search-input{font-size:16px}}
 /* ── CONTENT STATES (rendered from data) ──────────────────── */
 .opp-card .opp-body{flex:1}
 .p-opp-desc{display:none;font-size:.9rem;color:var(--c-ink-2);line-height:1.65;margin-top:var(--sp-2)}
@@ -1581,6 +1601,28 @@ body{color:var(--c-ink)}
   </section>
 </div>
 
+<div class="search-sheet" id="searchSheet" role="dialog" aria-modal="true" aria-label="Search ATLAS Hub" hidden>
+  <form class="sheet-bar" id="sheetForm" role="search" autocomplete="off">
+    <label class="sr-only" for="sheetSearchInput">Search opportunities, activities and alumni stories</label>
+    <div class="sheet-field"><span class="hs-icon"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.8"/><path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><input id="sheetSearchInput" type="search" placeholder="Search the Hub…" enterkeyhint="search"/></div>
+    <button type="button" class="sheet-cancel" onclick="closeSearchSheet()">Cancel</button>
+  </form>
+  <div class="sheet-body">
+    <div class="sheet-hint" id="sheetHint">
+      <p class="ss-group-h">Try searching for</p>
+      <div class="sheet-chips">
+        <button type="button" class="sheet-chip">Scholarship</button>
+        <button type="button" class="sheet-chip">Fellowship</button>
+        <button type="button" class="sheet-chip">Japan</button>
+        <button type="button" class="sheet-chip">Public policy</button>
+        <button type="button" class="sheet-chip">Fully funded</button>
+      </div>
+    </div>
+    <div class="sheet-results" id="sheetResults"></div>
+    <p class="sr-only" id="sheetStatus" role="status" aria-live="polite"></p>
+  </div>
+</div>
+
 <nav class="tabbar" id="tabbar" aria-label="Sections">
   <a class="tab is-on" href="#" data-page="home" aria-current="page" onclick="tabGo('home');return false"><span class="tab-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 20 20"><path d="M3 9l7-6 7 6v8a1 1 0 0 1-1 1h-4v-5H8v5H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><span class="tab-label">Home</span></a>
   <a class="tab" href="#opportunities" data-page="opportunities" onclick="tabGo('opportunities');return false"><span class="tab-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 20 20"><rect x="2.5" y="6.5" width="15" height="10.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7 6.5V5a3 3 0 0 1 6 0v1.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span><span class="tab-badge" id="tabOppBadge" hidden></span><span class="tab-label">Opportunities</span></a>
@@ -2037,25 +2079,30 @@ function siteSearch(q){
   function rank(list){return list.sort(function(a,b){return (a.late-b.late)||(b.sc-a.sc)})}
   return {q:q.trim(),opps:rank(opps),evs:rank(evs),stories:rank(stories)};
 }
-function openSearchResult(r){
-  closeSiteSearch();
+function openSearchItem(r){
   if(r.kind==='opp')openOpp(r.id);
   else if(r.kind==='event')openModal(r.id);
   else openStory(r.id);
 }
+function showAllOppsFor(q){
+  showPage('opportunities');
+  if(document.getElementById('opp-detail').classList.contains('is-active'))closeOpp();
+  var s=document.getElementById('oppSearch');
+  var allPill=document.querySelector('.pill[data-cat="all"]');if(allPill)filterOpp(allPill,'all');
+  s.value=q;searchOpp(q);
+}
+function openSearchResult(r){closeSiteSearch();openSearchItem(r)}
 function closeSiteSearch(){
   var panel=document.getElementById('siteSearchResults');
   if(!panel)return;
   panel.hidden=true;
   document.getElementById('siteSearchInput').setAttribute('aria-expanded','false');
 }
-function renderSiteSearch(){
-  var input=document.getElementById('siteSearchInput');
-  var panel=document.getElementById('siteSearchResults');
-  var status=document.getElementById('siteSearchStatus');
+/* Fills `panel` with grouped results for `input`. Returns false when the box is empty. */
+function renderSearchResults(input,panel,status,onPick,onSeeAll){
   var res=siteSearch(input.value);
   panel.textContent='';
-  if(!res){closeSiteSearch();status.textContent='';return}
+  if(!res){status.textContent='';return false}
   var total=res.opps.length+res.evs.length+res.stories.length;
   status.textContent=total?total+' result'+(total===1?'':'s')+' found':'No results';
   if(!total){
@@ -2064,7 +2111,7 @@ function renderSiteSearch(){
     none.appendChild(mk('p',null,'Try a country, a field like “public policy”, or a word like “scholarship”.'));
     panel.appendChild(none);
   }
-  function group(label,list,limit,onAll){
+  function group(label,list,limit,withAll){
     if(!list.length)return;
     var g=mk('div','ss-group');
     g.appendChild(mk('p','ss-group-h',label+' ('+list.length+')'));
@@ -2074,26 +2121,28 @@ function renderSiteSearch(){
       if(r.badge){var bd=mk('span','ss-badge ss-badge-'+r.badge.toLowerCase().replace(/\s+/g,'-'),r.badge);top.appendChild(bd)}
       b.appendChild(top);
       b.appendChild(mk('span','ss-item-sub',r.sub));
-      b.addEventListener('click',function(){openSearchResult(r)});
+      b.addEventListener('click',function(){onPick(r)});
       g.appendChild(b);
     });
-    if(list.length>limit&&onAll){
+    if(list.length>limit&&withAll){
       var more=mk('button','ss-more');more.type='button';
       more.innerHTML=ARROW_SVG;
       more.insertBefore(document.createTextNode('See all '+list.length+' '+label.toLowerCase()+' '),more.firstChild);
-      more.addEventListener('click',onAll);
+      more.addEventListener('click',function(){onSeeAll(res.q)});
       g.appendChild(more);
     }
     panel.appendChild(g);
   }
-  group('Opportunities',res.opps,5,function(){
-    closeSiteSearch();showPage('opportunities');
-    var s=document.getElementById('oppSearch');
-    var allPill=document.querySelector('.pill[data-cat="all"]');if(allPill)filterOpp(allPill,'all');
-    s.value=res.q;searchOpp(res.q);
-  });
-  group('Activities',res.evs,4,null);
-  group('Alumni Stories',res.stories,4,null);
+  group('Opportunities',res.opps,5,true);
+  group('Activities',res.evs,4,false);
+  group('Alumni Stories',res.stories,4,false);
+  return true;
+}
+function renderSiteSearch(){
+  var input=document.getElementById('siteSearchInput');
+  var panel=document.getElementById('siteSearchResults');
+  var has=renderSearchResults(input,panel,document.getElementById('siteSearchStatus'),openSearchResult,function(q){closeSiteSearch();showAllOppsFor(q)});
+  if(!has){closeSiteSearch();return}
   panel.hidden=false;
   input.setAttribute('aria-expanded','true');
 }
@@ -2519,6 +2568,7 @@ function pushRoute(route,title){
   setTitle(title);
   if(currentRoute()===route)return;
   history.pushState({route:route,prev:currentRoute()},'',routeUrl(route));
+  lastApplied=route;
 }
 /* "Back"-style buttons on the page: step back in history when that is where
    the visitor came from, so the history doesn't fill with duplicates */
@@ -2552,6 +2602,7 @@ closeModal=function(){
   if(!ROUTING&&r.indexOf('activities/')===0){
     var base=modalBaseRoute!=null?modalBaseRoute:'activities';
     history.replaceState({route:base,prev:null},'',routeUrl(base));
+    lastApplied=base;
     document.title=modalBaseTitle||SITE_TITLE;
   }
 };
@@ -2624,17 +2675,59 @@ function syncTabs(){
     if(on)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current');
   });
 }
+/* Header search on phones: a full-screen search screen. It adds a history
+   entry, so the phone's Back button closes it. */
+var afterSheetClose=null;
 function headerSearch(){
-  if(pageIsActive('opportunities')&&!document.getElementById('opp-detail').classList.contains('is-active')){
-    var o=document.getElementById('oppSearch');
-    o.focus();o.scrollIntoView({behavior:'smooth',block:'center'});
-    return;
-  }
-  if(!pageIsActive('home'))showPage('home');
-  var i=document.getElementById('siteSearchInput');
-  i.focus({preventScroll:true});
-  window.scrollTo({top:0,behavior:'smooth'});
+  var sh=document.getElementById('searchSheet');
+  var input=document.getElementById('sheetSearchInput');
+  if(!sh.hidden){input.focus();return}
+  input.value='';            /* each search starts fresh */
+  sh.hidden=false;
+  document.body.classList.add('sheet-open');
+  input.focus();               /* same tap, so phones open the keyboard */
+  renderSheet();
+  history.pushState({route:currentRoute(),prev:currentRoute(),sheet:true},'',location.href);
 }
+function hideSearchSheet(){
+  document.getElementById('searchSheet').hidden=true;
+  document.body.classList.remove('sheet-open');
+  var t=afterSheetClose;afterSheetClose=null;
+  if(t)setTimeout(t,0);
+}
+function closeSearchSheet(then){
+  afterSheetClose=then||null;
+  if(history.state&&history.state.sheet)history.back();   /* popstate hides it */
+  else hideSearchSheet();
+}
+function renderSheet(){
+  var input=document.getElementById('sheetSearchInput');
+  var has=renderSearchResults(input,document.getElementById('sheetResults'),document.getElementById('sheetStatus'),
+    function(r){closeSearchSheet(function(){openSearchItem(r)})},
+    function(q){closeSearchSheet(function(){showAllOppsFor(q)})});
+  document.getElementById('sheetHint').hidden=has;
+}
+window.addEventListener('popstate',function(){
+  if(!document.getElementById('searchSheet').hidden)hideSearchSheet();
+});
+(function(){
+  var input=document.getElementById('sheetSearchInput');
+  if(!input)return;
+  input.addEventListener('input',renderSheet);
+  document.getElementById('sheetForm').addEventListener('submit',function(e){
+    e.preventDefault();input.blur();   /* close the keyboard to show the results */
+  });
+  document.querySelectorAll('.sheet-chip').forEach(function(c){
+    c.addEventListener('click',function(){input.value=c.textContent;renderSheet();});
+  });
+  document.getElementById('searchSheet').addEventListener('keydown',function(e){
+    if(e.key==='Escape'){e.preventDefault();closeSearchSheet();}
+  });
+  /* hide the tab bar while the keyboard is up */
+  function typing(el){return el&&(el.tagName==='TEXTAREA'||(el.tagName==='INPUT'&&/^(text|search|email|tel|url|number|password)$/.test(el.type)))}
+  document.addEventListener('focusin',function(e){document.body.classList.toggle('kb-open',typing(e.target))});
+  document.addEventListener('focusout',function(){setTimeout(function(){document.body.classList.toggle('kb-open',typing(document.activeElement))},50)});
+})();
 (function(){
   if(!window.MutationObserver)return;
   var mo=new MutationObserver(syncTabs);
