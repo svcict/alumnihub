@@ -755,6 +755,7 @@ footer{background:var(--c-surface);border-top:1px solid var(--c-border-2);color:
 .metric-num{transition:color .28s ease}
 
 
+.wm-logo-word{height:20px;width:auto;display:block}
 /* ── CONTENT STATES (rendered from data) ──────────────────── */
 .opp-card .opp-body{flex:1}
 .p-opp-desc{display:none;font-size:.9rem;color:var(--c-ink-2);line-height:1.65;margin-top:var(--sp-2)}
@@ -895,16 +896,12 @@ footer{background:var(--c-surface);border-top:1px solid var(--c-border-2);color:
 /* Wordmark — clips up from bottom (editorial reveal) */
 .pl-wordmark-wrap{
   overflow:hidden;
-  height:2rem;
-  margin-top:10px;
+  height:28px;
+  margin-top:8px;
 }
 .pl-wordmark{
-  font-family:Georgia,'Times New Roman',serif;
-  font-style:italic;
-  font-size:1.45rem;
-  font-weight:700;
-  letter-spacing:.12em;
-  color:#FF7B00;
+  height:28px;
+  width:auto;
   transform:translateY(100%);
   display:block;
   transition:transform .5s cubic-bezier(.4,0,.2,1);
@@ -1089,15 +1086,15 @@ footer{background:var(--c-surface);border-top:1px solid var(--c-border-2);color:
      appears instantly. JS removes it once window is loaded.
 ──────────────────────────────────────────────────────────── -->
 <div id="preloader" role="status" aria-label="Loading ATLAS Hub" aria-live="polite">
-  <!-- Logo mark: orange left triangle + blue right triangle -->
-  <svg class="pl-logo" viewBox="0 0 96 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <polygon points="48,2 72,44 24,44" fill="#FF7B00"/>
-    <polygon points="48,2 72,44 48,44" fill="#0433FF"/>
+  <!-- Logo mark: the ATLAS notched arrow, traced from 2026 Updated ATLAS LOGO.png -->
+  <svg class="pl-logo" viewBox="0 0 438 286" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <polygon points="219,0 0,286 219,213" fill="#FF8335"/>
+    <polygon points="219,0 438,286 219,213" fill="#1C56FF"/>
   </svg>
 
-  <!-- Wordmark clips up from beneath -->
+  <!-- Wordmark (cut from the logo file) clips up from beneath -->
   <div class="pl-wordmark-wrap" aria-hidden="true">
-    <span class="pl-wordmark">ATLAS</span>
+    <img class="pl-wordmark" src="atlas-wordmark.png" alt="" width="404" height="129"/>
   </div>
 
   <!-- Thin branded progress line -->
@@ -1123,11 +1120,11 @@ footer{background:var(--c-surface);border-top:1px solid var(--c-border-2);color:
 
     <!-- Brand mark -->
     <div class="wm-logo" aria-hidden="true">
-      <svg width="32" height="28" viewBox="0 0 96 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <polygon points="48,2 72,44 24,44" fill="#FF7B00"/>
-        <polygon points="48,2 72,44 48,44" fill="#0433FF"/>
+      <svg width="34" height="22" viewBox="0 0 438 286" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <polygon points="219,0 0,286 219,213" fill="#FF8335"/>
+        <polygon points="219,0 438,286 219,213" fill="#1C56FF"/>
       </svg>
-      <span class="wm-logo-text">ATLAS</span>
+      <img class="wm-logo-word" src="atlas-wordmark.png" alt="" width="404" height="129"/>
     </div>
 
     <div class="wm-rule" aria-hidden="true"></div>
