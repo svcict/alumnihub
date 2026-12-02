@@ -493,7 +493,10 @@ footer{background:var(--c-surface);border-top:1px solid var(--c-border-2);color:
 .f-links{display:grid;grid-template-columns:repeat(2,max-content);column-gap:var(--sp-6);row-gap:14px}
 .f-links a{font-size:.92rem;font-weight:700;color:var(--c-ink);text-decoration:none;transition:color var(--ease)}
 .f-links a:hover,.f-links a:focus-visible{color:var(--c-secondary)}
-.f-copy{max-width:1112px;margin:var(--sp-6) auto 0;padding-top:var(--sp-3);border-top:1px solid var(--c-border-2);font-size:.75rem;color:var(--c-muted)}
+.f-bottom{max-width:1112px;margin:var(--sp-6) auto 0;padding-top:var(--sp-3);border-top:1px solid var(--c-border-2);display:flex;align-items:center;gap:var(--sp-3)}
+.f-logo{display:inline-flex;border-radius:var(--r-xs)}
+.f-logo img{height:44px;width:auto;display:block}
+.f-copy{font-size:.75rem;color:var(--c-muted)}
 #sub-cta{display:none}
 
 /* SCROLL TO TOP */
@@ -1496,7 +1499,12 @@ footer{background:var(--c-surface);border-top:1px solid var(--c-border-2);color:
       <img src="npc-dpo-dps-seal.png" width="138" height="194" alt="National Privacy Commission DPO/DPS registration seal: Registered" loading="lazy"/>
     </div>
   </div>
-  <p class="f-copy">&copy; 2026 ATLAS Hub. All rights reserved.</p>
+  <div class="f-bottom">
+    <a class="f-logo" href="#" onclick="showPage('home');window.scrollTo({top:0,behavior:'smooth'});return false" aria-label="ATLAS Hub home">
+      <img src="atlas-logo-nav.png" alt="ATLAS" width="237" height="240"/>
+    </a>
+    <p class="f-copy">&copy; 2026 ATLAS Hub. All rights reserved.</p>
+  </div>
 </footer>
 
 <button type="button" id="scrollTopBtn" class="scroll-top-btn" aria-label="Scroll to top" aria-hidden="true" tabindex="-1" onclick="scrollToTop()">
