@@ -434,9 +434,9 @@ h1,h2,h3,h4{font-family:var(--font-heading);font-weight:900;line-height:1.06;let
 .story-avatar-photo img{width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block}
 .story-batch{display:none}
 .story-headline{display:block;font-size:1.05rem;font-weight:800;color:var(--c-ink);letter-spacing:-.02em;margin-bottom:var(--sp-2);line-height:1.25}
-.story-byline{display:flex;align-items:center;gap:6px;margin-bottom:var(--sp-2)}
+.story-byline{margin-bottom:var(--sp-2);line-height:1.5}
 .story-name{font-size:.8rem;font-weight:600;color:var(--c-ink-2)}
-.story-byline-sep{font-size:.8rem;color:var(--c-subtle)}
+.story-byline-sep{font-size:.8rem;color:var(--c-subtle);margin:0 6px}
 .story-role{font-size:.8rem;color:var(--c-muted)}
 .story-excerpt{font-size:.84rem;color:var(--c-ink-2);line-height:1.65}
 .story-read{display:inline-flex;align-items:center;gap:5px;font-size:.78rem;font-weight:700;color:var(--c-secondary);margin-top:var(--sp-3);transition:gap var(--ease)}
@@ -731,6 +731,45 @@ footer{background:rgba(245,245,243,.96);border-top:1px solid var(--c-border-2);p
 .metric:hover{transform:translateY(-3px)}
 .metric:hover .metric-num{color:var(--c-secondary)!important}
 .metric-num{transition:color .28s ease}
+
+
+/* ── CONTENT STATES (rendered from data) ──────────────────── */
+.p-opp-desc{display:none;font-size:.9rem;color:var(--c-ink-2);line-height:1.65;margin-top:var(--sp-2)}
+.empty-state{grid-column:1/-1;background:var(--c-surface);border:1.5px dashed var(--c-border-2);border-radius:var(--r);padding:var(--sp-5);display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.empty-state strong{font-size:1.02rem;font-weight:800;color:var(--c-ink);letter-spacing:-.01em}
+.empty-state p{font-size:.88rem;color:var(--c-muted);line-height:1.6;max-width:560px}
+.empty-link{margin-top:6px;background:none;border:none;padding:0;font-family:var(--font);font-size:.85rem;font-weight:700;color:var(--c-secondary);cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.empty-link:hover{gap:9px}
+.ev-section-h{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--c-muted);margin:0 0 var(--sp-3)}
+#evPastWrap{margin-top:var(--sp-8)}
+.ev-card.is-past{background:transparent;box-shadow:none}
+.ev-card.is-past::before{background:var(--c-border-2)}
+.ev-card.is-past .ev-day,.ev-card.is-past .ev-title{color:var(--c-muted)}
+.opp-card.is-closed .opp-chip,.p-opp-card.is-closed .p-chip{background:#4A4E5A}
+.opp-card.is-closed img,.p-opp-card.is-closed img{filter:grayscale(.7)}
+.opp-card.is-closed .opp-deadline{color:var(--c-muted)}
+.metrics-inner[data-count="2"]{grid-template-columns:repeat(2,1fr)}
+.metrics-inner[data-count="1"]{grid-template-columns:1fr}
+
+/* Fewer cards than columns: let them fill the row instead of leaving gaps */
+@media(min-width:769px){
+  .preview-grid[data-count="2"]{grid-template-columns:repeat(2,1fr)}
+  .preview-grid[data-count="1"]{grid-template-columns:1fr}
+  .preview-grid[data-count="1"] .p-opp-card{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+  .preview-grid[data-count="1"] .p-thumb{height:100%;min-height:260px}
+  .preview-grid[data-count="1"] .p-opp-body{padding:var(--sp-5);display:flex;flex-direction:column;justify-content:center}
+  .preview-grid[data-count="1"] .p-opp-title{font-size:1.4rem}
+  .preview-grid[data-count="1"] .p-opp-desc{display:block}
+  .preview-grid[data-count="1"] .p-story-card,
+  .story-grid[data-count="1"] .story-card{display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:var(--sp-5);align-content:start}
+  .preview-grid[data-count="1"] .p-story-card > :first-child,
+  .story-grid[data-count="1"] .story-card > :first-child{grid-row:1 / span 6;width:200px;height:200px;margin-bottom:0}
+  .preview-grid[data-count="1"] .p-name,
+  .story-grid[data-count="1"] .story-headline{font-size:1.45rem;line-height:1.2}
+  .preview-grid[data-count="1"] .p-excerpt,
+  .story-grid[data-count="1"] .story-excerpt{font-size:.95rem;max-width:640px}
+  .story-grid[data-count="1"]{grid-template-columns:1fr}
+}
 
 /* ── PAGE HERO BANNERS ──────────────────────────────────── */
 .page-hero{
@@ -1177,14 +1216,14 @@ footer{background:rgba(245,245,243,.96);border-top:1px solid var(--c-border-2);p
         <p class="metric-label">Alumni</p>
         <p class="metric-desc">Across the Philippines and Southeast Asia</p>
       </div>
-      <div class="metric" role="listitem">
+      <div class="metric" role="listitem" id="metricOpps">
         <p class="metric-num" aria-label="48 opportunities">
           <span class="n count-up" data-target="48">48</span>
         </p>
         <p class="metric-label">Opportunities</p>
-        <p class="metric-desc">Active scholarships, fellowships &amp; programs</p>
+        <p class="metric-desc">Scholarships, fellowships &amp; programs open now</p>
       </div>
-      <div class="metric" role="listitem">
+      <div class="metric" role="listitem" id="metricEvents">
         <p class="metric-num" aria-label="12 activities">
           <span class="n count-up" data-target="12">12</span>
         </p>
@@ -1203,33 +1242,15 @@ footer{background:rgba(245,245,243,.96);border-top:1px solid var(--c-border-2);p
           <div><p class="t-overline" style="margin-bottom:6px">Latest</p><h2>Opportunities</h2></div>
           <a href="#" class="view-all" onclick="showPage('opportunities');return false">View all <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
-        <div class="preview-grid" role="list">
-          <article class="p-opp-card" role="listitem" tabindex="0" onclick="openOpp('schwarzman')" aria-label="Schwarzman Scholars">
-            <div class="p-thumb"><img src="Schwarzman.jpg" alt="" loading="lazy"/><div class="p-thumb-ov"></div><span class="p-chip">Scholarship</span></div>
-            <div class="p-opp-body"><p class="p-opp-title">Schwarzman Scholars</p><p class="p-opp-org">Tsinghua University · Beijing</p></div>
-          </article>
-        </div>
+        <div class="preview-grid" role="list" id="homeOppGrid"></div>
       </div>
 
       <div class="home-block">
         <div class="home-block-top">
-          <div><p class="t-overline" style="margin-bottom:6px">Latest</p><h2>Activities</h2></div>
+          <div><p class="t-overline" style="margin-bottom:6px">Upcoming</p><h2>Activities</h2></div>
           <a href="#" class="view-all" onclick="showPage('events');return false">View all <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
-        <div class="preview-grid" role="list">
-          <article class="p-ev-card" role="listitem" tabindex="0" onclick="openModal('summit')" aria-label="View Annual Alumni Summit details">
-            <div class="p-ev-date"><span class="p-ev-day">20</span><span class="p-ev-month">Jun 2025</span></div>
-            <p class="p-ev-title">Annual Alumni Summit</p>
-            <p class="p-ev-desc">Flagship gathering — keynotes, working sessions, and community dialogue.</p>
-            <div class="p-chips"><span class="p-chip-sm chip-inperson">In-Person</span><span class="p-chip-sm chip-type">Leadership</span></div>
-          </article>
-          <article class="p-ev-card" role="listitem" tabindex="0" onclick="openModal('masterclass')" aria-label="View Masterclass details">
-            <div class="p-ev-date"><span class="p-ev-day">08</span><span class="p-ev-month">Jul 2025</span></div>
-            <p class="p-ev-title">Masterclass: Adaptive Leadership</p>
-            <p class="p-ev-desc">Practitioner-led session on leading through ambiguity and change.</p>
-            <div class="p-chips"><span class="p-chip-sm chip-online">Online</span><span class="p-chip-sm chip-type">Masterclass</span></div>
-          </article>
-        </div>
+        <div class="preview-grid" role="list" id="homeEvGrid"></div>
       </div>
 
       <div class="home-block">
@@ -1237,15 +1258,7 @@ footer{background:rgba(245,245,243,.96);border-top:1px solid var(--c-border-2);p
           <div><p class="t-overline" style="margin-bottom:6px">Latest</p><h2>Alumni Stories</h2></div>
           <a href="#" class="view-all" onclick="showPage('stories');return false">View all <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
-        <div class="preview-grid" role="list">
-          <article class="p-story-card" role="listitem" tabindex="0" onclick="openStory('emmanuel')" aria-label="ATLAS Alum Emmanuel Mirus Ponon Named to Forbes 30 Under 30 Asia 2026">
-            <div class="p-avatar story-avatar-photo" style="width:48px;height:48px;border-radius:var(--r-sm);overflow:hidden;margin-bottom:var(--sp-2)"><img src="ayl2021.jpg" alt="Emmanuel Mirus Ponon" style="width:100%;height:100%;object-fit:cover;display:block"/></div>
-            <p class="p-batch">Batch 2021</p>
-            <span class="p-name">ATLAS Alum Emmanuel Mirus Ponon Named to Forbes 30 Under 30 Asia 2026</span>
-            <p class="p-role">Director of Community Partnerships &bull; Nonprofit</p>
-            <p class="p-excerpt">Mirus is the founder of AYAN, reaching over 350,000 young people across 10 Southeast Asian countries through leadership programs and regional dialogues.</p>
-          </article>
-        </div>
+        <div class="preview-grid" role="list" id="homeStoryGrid"></div>
       </div>
 
     </div>
@@ -1296,29 +1309,7 @@ footer{background:rgba(245,245,243,.96);border-top:1px solid var(--c-border-2);p
           <button class="pill" onclick="filterOpp(this,'grant')">Grants</button>
         </div>
 
-        <div class="card-grid" id="oppGrid" role="list">
-
-          <article class="opp-card" data-cat="scholarship" data-search="schwarzman scholars tsinghua university beijing scholarship" onclick="openOpp('schwarzman')" role="listitem" tabindex="0" aria-label="Schwarzman Scholars">
-            <div class="opp-thumb" aria-hidden="true"><img src="Schwarzman.jpg" alt="" loading="lazy"/><div class="opp-thumb-ov"></div><span class="opp-chip">Scholarships</span></div>
-            <div class="opp-body">
-              <p class="opp-title">Schwarzman Scholars</p>
-              <p class="opp-org">Tsinghua University · Beijing, China</p>
-              <p class="opp-desc">A fully-funded master's program developing the next generation of global leaders.</p>
-            </div>
-            <div class="opp-foot"><span class="opp-deadline">Deadline: Sep 9, 2026</span><span class="opp-more">View <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-          </article>
-
-          <article class="opp-card" data-cat="fellowship" data-search="adenauer young leaders program konrad stiftung southeast asia fellowship" onclick="openOpp('adenauer')" role="listitem" tabindex="0" aria-label="Adenauer Young Leaders Program">
-            <div class="opp-thumb" aria-hidden="true"><img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=700&q=75&auto=format&fit=crop" alt="" loading="lazy"/><div class="opp-thumb-ov"></div><span class="opp-chip">Fellowships</span></div>
-            <div class="opp-body">
-              <p class="opp-title">Adenauer Young Leaders Program</p>
-              <p class="opp-org">Konrad Adenauer Stiftung</p>
-              <p class="opp-desc">Structured program for emerging Southeast Asian leaders focused on governance and regional cooperation.</p>
-            </div>
-            <div class="opp-foot"><span class="opp-deadline">Deadline: Mar 15, 2026</span><span class="opp-more">View <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-          </article>
-
-        </div>
+        <div class="card-grid" id="oppGrid" role="list"></div>
       </div>
     </div>
   </div>
@@ -1344,7 +1335,7 @@ footer{background:rgba(245,245,243,.96);border-top:1px solid var(--c-border-2);p
             <div class="info-row"><div class="info-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 7.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" stroke="currentColor" stroke-width="1.2"/><path d="M7 1C4.24 1 2 3.24 2 6c0 3.5 5 7 5 7s5-3.5 5-7c0-2.76-2.24-5-5-5z" stroke="currentColor" stroke-width="1.2"/></svg></div><div><p class="info-label">Location</p><p class="info-val" id="d-location"></p></div></div>
             <div class="info-row"><div class="info-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="4" width="12" height="8" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M4.5 4V3a2.5 2.5 0 0 1 5 0v1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></div><div><p class="info-label">Funding</p><p class="info-val" id="d-funding"></p></div></div>
             <div class="info-tags" id="d-tags"></div>
-            <button class="info-cta" onclick="applyNow()" aria-label="Apply — opens in new tab">Apply Now</button>
+            <button class="info-cta" id="d-cta" onclick="applyNow()" aria-label="Apply — opens in new tab">Apply Now</button>
           </div>
         </aside>
       </div>
@@ -1379,13 +1370,11 @@ footer{background:rgba(245,245,243,.96);border-top:1px solid var(--c-border-2);p
     </div>
 
     <div id="ev-list">
-      <div class="ev-grid" role="list">
-        <article class="ev-card" role="listitem" tabindex="0" onclick="openModal('summit')" aria-label="Annual Alumni Summit"><div class="ev-date"><span class="ev-day">20</span><span class="ev-month">Jun 2025</span></div><h3 class="ev-title">Annual Alumni Summit</h3><p class="ev-desc">The flagship gathering of the ATLAS network — keynotes, working sessions, and community dialogue across batches.</p><div class="ev-chips"><span class="ev-chip chip-inperson">In-Person</span><span class="ev-chip chip-type">Leadership</span></div></article>
-        <article class="ev-card" role="listitem" tabindex="0" onclick="openModal('masterclass')" aria-label="Masterclass: Adaptive Leadership"><div class="ev-date"><span class="ev-day">08</span><span class="ev-month">Jul 2025</span></div><h3 class="ev-title">Masterclass: Adaptive Leadership</h3><p class="ev-desc">A practitioner-led session on leading through ambiguity, drawing from case studies in governance and organizational change.</p><div class="ev-chips"><span class="ev-chip chip-online">Online</span><span class="ev-chip chip-type">Masterclass</span></div></article>
-        
-        
-        
-        
+      <h2 class="ev-section-h">Upcoming</h2>
+      <div class="ev-grid" id="evUpcoming" role="list"></div>
+      <div id="evPastWrap" hidden>
+        <h2 class="ev-section-h">Past activities</h2>
+        <div class="ev-grid" id="evPast" role="list"></div>
       </div>
     </div>
 
@@ -1423,15 +1412,7 @@ footer{background:rgba(245,245,243,.96);border-top:1px solid var(--c-border-2);p
 
   <div id="story-list">
     <div class="container"><div class="section-pad" style="padding-top:var(--sp-8)">
-      <div class="story-grid" role="list">
-        <article class="story-card" onclick="openStory('emmanuel')" role="listitem" tabindex="0" aria-label="ATLAS Alum Emmanuel Mirus Ponon Named to Forbes 30 Under 30 Asia 2026"><div class="story-avatar story-avatar-photo" aria-hidden="true"><img src="ayl2021.jpg" alt="Emmanuel Mirus Ponon"/></div><p class="story-batch">Batch 2021</p><span class="story-headline">ATLAS Alum Emmanuel Mirus Ponon Named to Forbes 30 Under 30 Asia 2026</span><div class="story-byline"><span class="story-name">Emmanuel Mirus Ponon</span><span class="story-byline-sep">&middot;</span><span class="story-role">AYL - ATLAS 2021</span></div><p class="story-excerpt">Mirus is the founder of the ASEAN Youth Advocates Network (AYAN), reaching over 350,000 young people across 10 Southeast Asian countries through leadership programs, advocacy campaigns, and regional dialogues.</p><span class="story-read" aria-hidden="true">Read full story <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5h9M8 3l3 3.5-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></article>
-        
-        
-        
-        
-        
-        
-      </div>
+      <div class="story-grid" id="storyGrid" role="list"></div>
     </div></div>
   </div>
 
@@ -1482,44 +1463,37 @@ footer{background:rgba(245,245,243,.96);border-top:1px solid var(--c-border-2);p
 
 <script>
 var OPPS={
-  schwarzman:{title:'Schwarzman Scholars',org:'Tsinghua University \u00b7 Beijing, China',type:'Scholarships',deadline:'September 9, 2026',duration:'One academic year (12 months)',location:'Beijing, China',funding:'Fully funded \u2014 tuition, room, board, flights, stipend',applyUrl:'https://www.schwarzmanscholars.org/admissions/',tags:['Global Leadership','Fully Funded','Postgraduate'],heroImg:'Schwarzman.jpg',gallery:['https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=600&q=75&auto=format&fit=crop','https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600&q=75&auto=format&fit=crop'],body:'<p>Schwarzman Scholars is a fully-funded, one-year master\u2019s degree and leadership program at Tsinghua University in Beijing, China. At the heart of the program are world-renowned advisers, a rigorous and innovative study of global affairs, and hands-on exploration of Chinese culture and commerce.</p><p>The program develops the next generation of global leaders who will build trust and understanding between China and the rest of the world. Fellows are selected based on leadership potential, academic distinction, and the capacity to serve as a bridge between cultures and institutions.</p>'},
-  adenauer:{title:'Adenauer Young Leaders Program',org:'Konrad Adenauer Stiftung',type:'Fellowships',deadline:'March 15, 2026',duration:'10-month structured program',location:'Germany and Southeast Asia',funding:'Fully covered \u2014 travel, accommodation, and program costs',applyUrl:'https://www.kas.de',tags:['Southeast Asia','Governance','Civil Society'],heroImg:'https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=1200&q=80&auto=format&fit=crop',gallery:['https://images.unsplash.com/photo-1529070538774-1843cb3265df?w=600&q=75&auto=format&fit=crop','https://images.unsplash.com/photo-1556761175-4b46a572b786?w=600&q=75&auto=format&fit=crop'],body:'<p>The Adenauer Young Leaders Program is a structured fellowship for emerging public leaders in Southeast Asia. Organized by the Konrad Adenauer Stiftung, the program brings together 25\u201330 participants for a rigorous, 10-month journey spanning workshops, study tours, and mentorship sessions.</p><p>Participants engage with senior practitioners in governance, civil society, and private sector leadership, with particular focus on democratic governance, rule of law, and sustainable development within the ASEAN context.</p>'},
-  obama:{title:'Obama Foundation Fellowship',org:'Obama Foundation',type:'Fellowships',deadline:'January 31, 2026',duration:'Two-year fellowship',location:'Chicago, USA and home community',funding:'Stipend, travel, and project support provided',applyUrl:'https://www.obama.org/fellowship/',tags:['Civic Leadership','Community Change','Asia-Pacific'],heroImg:'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1200&q=80&auto=format&fit=crop',gallery:['https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=600&q=75&auto=format&fit=crop','https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=600&q=75&auto=format&fit=crop'],body:'<p>The Obama Foundation Fellowship is a two-year civic leadership program supporting outstanding emerging leaders working to create change in their communities. Fellows are selected based on a track record of community impact, personal character, and the potential to scale their work.</p><p>The program includes convenings in Chicago and internationally, one-on-one coaching, access to the broader Obama Foundation network, and a community project grant to support ongoing work.</p>'},
-  asia:{title:'Asia Foundation Development Grant',org:'The Asia Foundation',type:'Grants',deadline:'Rolling \u2014 reviewed quarterly',duration:'Project-based, 6\u201318 months',location:'Philippines and Asia-Pacific',funding:'Project grant \u2014 amount varies by scope',applyUrl:'https://asiafoundation.org',tags:['Community Development','Governance','Education'],heroImg:'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1200&q=80&auto=format&fit=crop',gallery:['https://images.unsplash.com/photo-1509099836639-18ba1795216d?w=600&q=75&auto=format&fit=crop','https://images.unsplash.com/photo-1500048993953-d23a436266cf?w=600&q=75&auto=format&fit=crop'],body:'<p>The Asia Foundation Development Grant supports alumni-led projects addressing governance, education, livelihoods, and social development across the Philippines and broader Asia-Pacific region. Applications are reviewed quarterly by a panel of program officers and independent advisers.</p><p>Priority is given to projects with demonstrated community partnerships, a clear theory of change, and a realistic plan for sustainability beyond the grant period.</p>'},
-  chevening:{title:'Chevening Scholarships',org:'UK Foreign Commonwealth & Development Office',type:'Scholarships',deadline:'November 4, 2025',duration:'One year \u2014 Master\u2019s degree',location:'United Kingdom',funding:'Fully funded \u2014 tuition, living allowance, return flights',applyUrl:'https://www.chevening.org/apply/',tags:['UK Government','Postgraduate','Networking'],heroImg:'https://images.unsplash.com/photo-1607237138185-eedd9c632b0b?w=1200&q=80&auto=format&fit=crop',gallery:['https://images.unsplash.com/photo-1526129318478-62ed807ebdf9?w=600&q=75&auto=format&fit=crop','https://images.unsplash.com/photo-1543872084-c7bd3822856f?w=600&q=75&auto=format&fit=crop'],body:'<p>Chevening Scholarships are awarded by the UK Government to outstanding emerging leaders from around the world. The scholarship funds a one-year Master\u2019s degree at any eligible UK university, fully covering tuition fees, living costs, return economy flights, and additional allowances.</p><p>Chevening selects scholars who demonstrate leadership potential and a commitment to return to their home countries to contribute to national development.</p>'},
-  asean:{title:'ASEAN Secretariat Internship Program',org:'ASEAN Secretariat',type:'Internships',deadline:'April 30, 2026',duration:'Six-month placement',location:'Jakarta, Indonesia',funding:'Monthly allowance provided',applyUrl:'https://asean.org',tags:['Regional Policy','Multilateral','ASEAN'],heroImg:'https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=1200&q=80&auto=format&fit=crop',gallery:['https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=75&auto=format&fit=crop','https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=600&q=75&auto=format&fit=crop'],body:'<p>The ASEAN Secretariat Internship Program places emerging professionals within the ASEAN Secretariat for a six-month period, contributing to policy research, coordination, and administrative work across the Secretariat\u2019s divisions.</p><p>Interns gain firsthand exposure to multilateral diplomacy, regional institution-building, and the practical realities of ASEAN cooperation.</p>'}
+  schwarzman:{title:'Schwarzman Scholars',summary:'A fully-funded master\u2019s program developing the next generation of global leaders.',thumb:'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=700&q=75&auto=format&fit=crop',org:'Tsinghua University \u00b7 Beijing, China',type:'Scholarships',deadline:'September 9, 2026',duration:'One academic year (12 months)',location:'Beijing, China',funding:'Fully funded \u2014 tuition, room, board, flights, stipend',applyUrl:'https://www.schwarzmanscholars.org/admissions/',tags:['Global Leadership','Fully Funded','Postgraduate'],heroImg:'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=1200&q=80&auto=format&fit=crop',gallery:['https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600&q=75&auto=format&fit=crop'],body:'<p>Schwarzman Scholars is a fully-funded, one-year master\u2019s degree and leadership program at Tsinghua University in Beijing, China. At the heart of the program are world-renowned advisers, a rigorous and innovative study of global affairs, and hands-on exploration of Chinese culture and commerce.</p><p>The program develops the next generation of global leaders who will build trust and understanding between China and the rest of the world. Fellows are selected based on leadership potential, academic distinction, and the capacity to serve as a bridge between cultures and institutions.</p>'},
+  adenauer:{title:'Adenauer Young Leaders Program',summary:'Structured program for emerging Southeast Asian leaders focused on governance and regional cooperation.',thumb:'https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=700&q=75&auto=format&fit=crop',org:'Konrad Adenauer Stiftung',type:'Fellowships',deadline:'March 15, 2026',duration:'10-month structured program',location:'Germany and Southeast Asia',funding:'Fully covered \u2014 travel, accommodation, and program costs',applyUrl:'https://www.kas.de',tags:['Southeast Asia','Governance','Civil Society'],heroImg:'https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=1200&q=80&auto=format&fit=crop',gallery:['https://images.unsplash.com/photo-1529070538774-1843cb3265df?w=600&q=75&auto=format&fit=crop','https://images.unsplash.com/photo-1556761175-4b46a572b786?w=600&q=75&auto=format&fit=crop'],body:'<p>The Adenauer Young Leaders Program is a structured fellowship for emerging public leaders in Southeast Asia. Organized by the Konrad Adenauer Stiftung, the program brings together 25\u201330 participants for a rigorous, 10-month journey spanning workshops, study tours, and mentorship sessions.</p><p>Participants engage with senior practitioners in governance, civil society, and private sector leadership, with particular focus on democratic governance, rule of law, and sustainable development within the ASEAN context.</p>'},
+  obama:{draft:true,title:'Obama Foundation Fellowship',org:'Obama Foundation',type:'Fellowships',deadline:'January 31, 2026',duration:'Two-year fellowship',location:'Chicago, USA and home community',funding:'Stipend, travel, and project support provided',applyUrl:'https://www.obama.org/fellowship/',tags:['Civic Leadership','Community Change','Asia-Pacific'],heroImg:'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1200&q=80&auto=format&fit=crop',gallery:['https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=600&q=75&auto=format&fit=crop','https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=600&q=75&auto=format&fit=crop'],body:'<p>The Obama Foundation Fellowship is a two-year civic leadership program supporting outstanding emerging leaders working to create change in their communities. Fellows are selected based on a track record of community impact, personal character, and the potential to scale their work.</p><p>The program includes convenings in Chicago and internationally, one-on-one coaching, access to the broader Obama Foundation network, and a community project grant to support ongoing work.</p>'},
+  asia:{draft:true,title:'Asia Foundation Development Grant',org:'The Asia Foundation',type:'Grants',deadline:'Rolling \u2014 reviewed quarterly',duration:'Project-based, 6\u201318 months',location:'Philippines and Asia-Pacific',funding:'Project grant \u2014 amount varies by scope',applyUrl:'https://asiafoundation.org',tags:['Community Development','Governance','Education'],heroImg:'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1200&q=80&auto=format&fit=crop',gallery:['https://images.unsplash.com/photo-1509099836639-18ba1795216d?w=600&q=75&auto=format&fit=crop','https://images.unsplash.com/photo-1500048993953-d23a436266cf?w=600&q=75&auto=format&fit=crop'],body:'<p>The Asia Foundation Development Grant supports alumni-led projects addressing governance, education, livelihoods, and social development across the Philippines and broader Asia-Pacific region. Applications are reviewed quarterly by a panel of program officers and independent advisers.</p><p>Priority is given to projects with demonstrated community partnerships, a clear theory of change, and a realistic plan for sustainability beyond the grant period.</p>'},
+  chevening:{draft:true,title:'Chevening Scholarships',org:'UK Foreign Commonwealth & Development Office',type:'Scholarships',deadline:'November 4, 2025',duration:'One year \u2014 Master\u2019s degree',location:'United Kingdom',funding:'Fully funded \u2014 tuition, living allowance, return flights',applyUrl:'https://www.chevening.org/apply/',tags:['UK Government','Postgraduate','Networking'],heroImg:'https://images.unsplash.com/photo-1607237138185-eedd9c632b0b?w=1200&q=80&auto=format&fit=crop',gallery:['https://images.unsplash.com/photo-1526129318478-62ed807ebdf9?w=600&q=75&auto=format&fit=crop','https://images.unsplash.com/photo-1543872084-c7bd3822856f?w=600&q=75&auto=format&fit=crop'],body:'<p>Chevening Scholarships are awarded by the UK Government to outstanding emerging leaders from around the world. The scholarship funds a one-year Master\u2019s degree at any eligible UK university, fully covering tuition fees, living costs, return economy flights, and additional allowances.</p><p>Chevening selects scholars who demonstrate leadership potential and a commitment to return to their home countries to contribute to national development.</p>'},
+  asean:{draft:true,title:'ASEAN Secretariat Internship Program',org:'ASEAN Secretariat',type:'Internships',deadline:'April 30, 2026',duration:'Six-month placement',location:'Jakarta, Indonesia',funding:'Monthly allowance provided',applyUrl:'https://asean.org',tags:['Regional Policy','Multilateral','ASEAN'],heroImg:'https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=1200&q=80&auto=format&fit=crop',gallery:['https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&q=75&auto=format&fit=crop','https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=600&q=75&auto=format&fit=crop'],body:'<p>The ASEAN Secretariat Internship Program places emerging professionals within the ASEAN Secretariat for a six-month period, contributing to policy research, coordination, and administrative work across the Secretariat\u2019s divisions.</p><p>Interns gain firsthand exposure to multilateral diplomacy, regional institution-building, and the practical realities of ASEAN cooperation.</p>'}
 };
 
 var EVENTS={
-  summit:{title:'Annual Alumni Summit',date:'June 20, 2025',time:'8:00 AM \u2013 6:00 PM',location:'Manila, Philippines',format:'In-Person',desc:'The flagship gathering of the ATLAS network \u2014 featuring keynotes, working group sessions, and community dialogue across all batches. This full-day summit brings together alumni from across the Philippines and the region to share impact stories, build connections, and co-create the next chapter of the network.',chips:['In-Person','Leadership'],url:'#'},
-  masterclass:{title:'Masterclass: Adaptive Leadership',date:'July 8, 2025',time:'2:00 PM \u2013 4:30 PM',location:'Online (Zoom)',format:'Online',desc:'A practitioner-led session on leading through ambiguity \u2014 drawing from real case studies in governance and organizational change. Led by senior ATLAS faculty and alumni practitioners from across sectors.',chips:['Online','Masterclass'],url:'#'},
-  forum:{title:'Community Impact Forum',date:'July 22, 2025',time:'9:00 AM \u2013 5:00 PM',location:'Cebu City + Online',format:'Hybrid',desc:'Alumni share lessons from community development work across Luzon, Visayas, and Mindanao, with open discussion and Q&A. A hybrid forum enabling participation from across the country.',chips:['In-Person','Also Online'],url:'#'},
-  panel:{title:'Career Pathways Panel',date:'August 5, 2025',time:'6:00 PM \u2013 8:00 PM',location:'Online (Zoom)',format:'Online',desc:'Senior alumni discuss career transitions across sectors \u2014 civil society, government, private sector, and social enterprise \u2014 and offer guidance for emerging steward leaders navigating big career decisions.',chips:['Online','Networking'],url:'#'},
-  workshop:{title:'Social Enterprise Workshop',date:'August 18, 2025',time:'9:00 AM \u2013 4:00 PM',location:'Makati City, Philippines',format:'In-Person',desc:'A structured, hands-on workshop covering venture design, impact measurement, and sustainable revenue models for social enterprises. Participants work in teams on real case challenges.',chips:['In-Person','Workshop'],url:'#'},
-  meetup:{title:'Visayas Regional Meetup',date:'September 2, 2025',time:'5:00 PM \u2013 8:00 PM',location:'Cebu City, Philippines',format:'In-Person',desc:'An informal gathering for Visayas-based alumni to reconnect, share current projects, and identify opportunities for local collaboration. Open to all alumni based in or visiting the Visayas region.',chips:['In-Person'],url:'#'}
+  summit:{title:'Annual Alumni Summit',calTitle:'Alumni Summit',short:'The flagship gathering of the ATLAS network \u2014 keynotes, working sessions, and community dialogue across batches.',date:'June 20, 2025',time:'8:00 AM \u2013 6:00 PM',location:'Manila, Philippines',format:'In-Person',desc:'The flagship gathering of the ATLAS network \u2014 featuring keynotes, working group sessions, and community dialogue across all batches. This full-day summit brings together alumni from across the Philippines and the region to share impact stories, build connections, and co-create the next chapter of the network.',chips:['In-Person','Leadership'],url:'#'},
+  masterclass:{title:'Masterclass: Adaptive Leadership',calTitle:'Masterclass',short:'A practitioner-led session on leading through ambiguity, drawing from case studies in governance and organizational change.',date:'July 8, 2025',time:'2:00 PM \u2013 4:30 PM',location:'Online (Zoom)',format:'Online',desc:'A practitioner-led session on leading through ambiguity \u2014 drawing from real case studies in governance and organizational change. Led by senior ATLAS faculty and alumni practitioners from across sectors.',chips:['Online','Masterclass'],url:'#'},
+  forum:{draft:true,title:'Community Impact Forum',date:'July 22, 2025',time:'9:00 AM \u2013 5:00 PM',location:'Cebu City + Online',format:'Hybrid',desc:'Alumni share lessons from community development work across Luzon, Visayas, and Mindanao, with open discussion and Q&A. A hybrid forum enabling participation from across the country.',chips:['In-Person','Also Online'],url:'#'},
+  panel:{draft:true,title:'Career Pathways Panel',date:'August 5, 2025',time:'6:00 PM \u2013 8:00 PM',location:'Online (Zoom)',format:'Online',desc:'Senior alumni discuss career transitions across sectors \u2014 civil society, government, private sector, and social enterprise \u2014 and offer guidance for emerging steward leaders navigating big career decisions.',chips:['Online','Networking'],url:'#'},
+  workshop:{draft:true,title:'Social Enterprise Workshop',date:'August 18, 2025',time:'9:00 AM \u2013 4:00 PM',location:'Makati City, Philippines',format:'In-Person',desc:'A structured, hands-on workshop covering venture design, impact measurement, and sustainable revenue models for social enterprises. Participants work in teams on real case challenges.',chips:['In-Person','Workshop'],url:'#'},
+  meetup:{draft:true,title:'Visayas Regional Meetup',date:'September 2, 2025',time:'5:00 PM \u2013 8:00 PM',location:'Cebu City, Philippines',format:'In-Person',desc:'An informal gathering for Visayas-based alumni to reconnect, share current projects, and identify opportunities for local collaboration. Open to all alumni based in or visiting the Visayas region.',chips:['In-Person'],url:'#'}
 };
 
 var STORIES={
-  emmanuel:{headline:'ATLAS Alum Emmanuel Mirus Ponon Named to Forbes 30 Under 30 Asia 2026',name:'Emmanuel Mirus Ponon',batch:'Batch 2021',role:'Director of Community Partnerships \u2022 Nonprofit',img:'ayl2021.jpg',stats:[{v:'350,000+',l:'Young people reached'},{v:'10',l:'Southeast Asian countries'},{v:'Forbes 2026',l:'30 Under 30 Asia'}],body:'<p>The ATLAS community proudly celebrates Emmanuel Mirus Ponon (ATLAS \u2013 AYL 2021) for being named to the Forbes 30 Under 30 Asia 2026 list under the Social Impact category.</p><p>Mirus is the founder of the ASEAN Youth Advocates Network (AYAN), an organization that empowers young people across Southeast Asia to participate in policymaking, peacebuilding, and sustainable development. Through leadership programs, advocacy campaigns, and regional dialogues, AYAN has reached over 350,000 young people across 10 Southeast Asian countries, helping amplify youth voices in platforms such as ASEAN, APEC, TEDx, and the United Nations.</p><p>His recognition reflects the growing influence of young leaders who are creating meaningful impact beyond their immediate communities by building bridges across sectors, countries, and generations.</p><p>As a member of the ATLAS network, Mirus embodies the spirit of steward leadership through his commitment to empowering fellow young people and creating spaces for collaboration, dialogue, and action. His journey serves as an inspiring reminder of the power of youth leadership in shaping a more inclusive, sustainable, and interconnected future.</p><p>Congratulations, Mirus, on this remarkable achievement. The ATLAS community celebrates this milestone with you and looks forward to seeing your continued impact across the region.</p>'},
-  maria:{headline:'From Grassroots to 10,000 Farmers',name:'Maria Santos',batch:'Batch 2021',role:'Founder, Social Enterprise',img:'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=1200&q=80&auto=format&fit=crop',stats:[{v:'10,000+',l:'Farm households served'},{v:'3',l:'Provinces reached'},{v:'2021',l:'Year founded'}],body:'<p>When Maria Santos returned from her ATLAS experience, she brought with her a clear conviction: that the market failures affecting smallholder farmers in Eastern Visayas were solvable \u2014 but only if someone was willing to build the infrastructure no one else had.</p><blockquote>\u201cThe farmers I grew up around weren\u2019t poor because they didn\u2019t work hard. They were poor because the system wasn\u2019t built for them.\u201d</blockquote><p>Over the next three years, Maria built Bukid Connect \u2014 a cooperative digital platform that aggregates smallholder supply, connects farmers directly to institutional buyers, and provides real-time price transparency across three provinces. Today, the platform serves over 10,000 agricultural households and has helped participating farmers increase their average net income by 40% within the first two seasons of joining the cooperative.</p>'},
-  jose:{headline:'Open-Source Learning for 300 Schools',name:'Jose Reyes',batch:'Batch 2019',role:'Education Technologist',img:'https://images.unsplash.com/photo-1531545514256-b1400bc00f31?w=1200&q=80&auto=format&fit=crop',stats:[{v:'300+',l:'Public schools reached'},{v:'15,000+',l:'Students supported'},{v:'Open Source',l:'License model'}],body:'<p>Jose Reyes had a simple question: why do learning materials designed for urban, Tagalog-speaking students get distributed to classrooms in Bukidnon where children speak Binukid at home?</p><p>That question became Gabay \u2014 an open-source adaptive learning system that teachers can customize for their language context, subject area, and classroom size. It has now been voluntarily deployed in over 300 public schools across Mindanao.</p><blockquote>\u201cWe didn\u2019t want to build something that required a budget line. We wanted to build something that spread because it worked.\u201d</blockquote>'},
-  ana:{headline:'Restoring 120 Hectares of Coastline',name:'Ana Cruz',batch:'Batch 2020',role:'Environmental Program Director',img:'https://images.unsplash.com/photo-1544717302-de2939b7ef71?w=1200&q=80&auto=format&fit=crop',stats:[{v:'7',l:'Provinces spanned'},{v:'500+',l:'Community volunteers'},{v:'120 ha',l:'Coastline restored'}],body:'<p>Ana Cruz began her environmental work in a single barangay in Samar. Four years later, the network she built \u2014 Dagat Natin \u2014 is the largest youth-led mangrove restoration initiative in Southeast Asia.</p><blockquote>\u201cRestoration is easy to start. Sustaining it for decades requires community ownership \u2014 not just community participation.\u201d</blockquote><p>To date, Dagat Natin chapters have restored approximately 120 hectares of coastal mangrove habitat across seven provinces, and the model is being studied by the DENR as a potential framework for national scaling.</p>'},
-  marco:{headline:'Digitising 45 Barangays from Scratch',name:'Marco Lim',batch:'Batch 2022',role:'Co-Founder, Civic Technology',img:'https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1200&q=80&auto=format&fit=crop',stats:[{v:'45',l:'Barangays on platform'},{v:'70%',l:'Avg. processing time reduction'},{v:'2022',l:'Company founded'}],body:'<p>Marco Lim and his co-founder launched Sentro in 2022 with a single pilot: digitizing the barangay clearance process in one municipality in Cavite. Within six months, they had reduced average processing time from four days to under four hours.</p><blockquote>\u201cLocal government technology has to serve the official first. If the captain doesn\u2019t see the value, nothing gets implemented.\u201d</blockquote><p>Sentro now operates across 45 barangays in three provinces and has processed over 80,000 transactions since launch.</p>'},
-  diane:{headline:'Mobile Clinics for Isolated Communities',name:'Diane Villanueva',batch:'Batch 2018',role:'Public Health Program Lead',img:'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1200&q=80&auto=format&fit=crop',stats:[{v:'3',l:'Provinces served'},{v:'12,000+',l:'Patients seen annually'},{v:'6',l:'Mobile clinic units'}],body:'<p>When Diane Villanueva completed her ATLAS fellowship, she returned to Lanao del Norte with a specific goal: to reach communities that had never had access to a licensed health practitioner.</p><blockquote>\u201cIn some communities we serve, we are the only medical contact a family has had in years. That changes how you think about what primary healthcare should mean.\u201d</blockquote><p>Abot Kalusugan sees over 12,000 patients annually and is now partnering with PhilHealth to integrate into the formal health system.</p>'},
-  ryan:{headline:'Precision Farming, 35% Higher Yields',name:'Ryan Dela Cruz',batch:'Batch 2023',role:'Agricultural Innovation Specialist',img:'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200&q=80&auto=format&fit=crop',stats:[{v:'+35%',l:'Average yield increase'},{v:'8',l:'Cooperatives partnered'},{v:'Cagayan Valley',l:'Primary region'}],body:'<p>Ryan Dela Cruz didn\u2019t come from an agricultural background. He came from soil science \u2014 and that difference turned out to matter enormously when he began working with smallholder rice and corn farmers in Cagayan Valley.</p><blockquote>\u201cWe made the data collective. Eight cooperatives share the soil monitoring system together. Each pays a fraction. Each gets full value.\u201d</blockquote><p>After two growing seasons, participating cooperatives reported an average yield increase of 35% and a 22% reduction in fertilizer input costs.</p>'}
+  emmanuel:{program:'AYL - ATLAS 2021',excerpt:'Mirus is the founder of the ASEAN Youth Advocates Network (AYAN), reaching over 350,000 young people across 10 Southeast Asian countries through leadership programs, advocacy campaigns, and regional dialogues.',headline:'ATLAS Alum Emmanuel Mirus Ponon Named to Forbes 30 Under 30 Asia 2026',name:'Emmanuel Mirus Ponon',batch:'Batch 2021',role:'Director of Community Partnerships \u2022 Nonprofit',img:'ayl2021.jpg',stats:[{v:'350,000+',l:'Young people reached'},{v:'10',l:'Southeast Asian countries'},{v:'Forbes 2026',l:'30 Under 30 Asia'}],body:'<p>The ATLAS community proudly celebrates Emmanuel Mirus Ponon (ATLAS \u2013 AYL 2021) for being named to the Forbes 30 Under 30 Asia 2026 list under the Social Impact category.</p><p>Mirus is the founder of the ASEAN Youth Advocates Network (AYAN), an organization that empowers young people across Southeast Asia to participate in policymaking, peacebuilding, and sustainable development. Through leadership programs, advocacy campaigns, and regional dialogues, AYAN has reached over 350,000 young people across 10 Southeast Asian countries, helping amplify youth voices in platforms such as ASEAN, APEC, TEDx, and the United Nations.</p><p>His recognition reflects the growing influence of young leaders who are creating meaningful impact beyond their immediate communities by building bridges across sectors, countries, and generations.</p><p>As a member of the ATLAS network, Mirus embodies the spirit of steward leadership through his commitment to empowering fellow young people and creating spaces for collaboration, dialogue, and action. His journey serves as an inspiring reminder of the power of youth leadership in shaping a more inclusive, sustainable, and interconnected future.</p><p>Congratulations, Mirus, on this remarkable achievement. The ATLAS community celebrates this milestone with you and looks forward to seeing your continued impact across the region.</p>'},
+  maria:{draft:true,headline:'From Grassroots to 10,000 Farmers',name:'Maria Santos',batch:'Batch 2021',role:'Founder, Social Enterprise',img:'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=1200&q=80&auto=format&fit=crop',stats:[{v:'10,000+',l:'Farm households served'},{v:'3',l:'Provinces reached'},{v:'2021',l:'Year founded'}],body:'<p>When Maria Santos returned from her ATLAS experience, she brought with her a clear conviction: that the market failures affecting smallholder farmers in Eastern Visayas were solvable \u2014 but only if someone was willing to build the infrastructure no one else had.</p><blockquote>\u201cThe farmers I grew up around weren\u2019t poor because they didn\u2019t work hard. They were poor because the system wasn\u2019t built for them.\u201d</blockquote><p>Over the next three years, Maria built Bukid Connect \u2014 a cooperative digital platform that aggregates smallholder supply, connects farmers directly to institutional buyers, and provides real-time price transparency across three provinces. Today, the platform serves over 10,000 agricultural households and has helped participating farmers increase their average net income by 40% within the first two seasons of joining the cooperative.</p>'},
+  jose:{draft:true,headline:'Open-Source Learning for 300 Schools',name:'Jose Reyes',batch:'Batch 2019',role:'Education Technologist',img:'https://images.unsplash.com/photo-1531545514256-b1400bc00f31?w=1200&q=80&auto=format&fit=crop',stats:[{v:'300+',l:'Public schools reached'},{v:'15,000+',l:'Students supported'},{v:'Open Source',l:'License model'}],body:'<p>Jose Reyes had a simple question: why do learning materials designed for urban, Tagalog-speaking students get distributed to classrooms in Bukidnon where children speak Binukid at home?</p><p>That question became Gabay \u2014 an open-source adaptive learning system that teachers can customize for their language context, subject area, and classroom size. It has now been voluntarily deployed in over 300 public schools across Mindanao.</p><blockquote>\u201cWe didn\u2019t want to build something that required a budget line. We wanted to build something that spread because it worked.\u201d</blockquote>'},
+  ana:{draft:true,headline:'Restoring 120 Hectares of Coastline',name:'Ana Cruz',batch:'Batch 2020',role:'Environmental Program Director',img:'https://images.unsplash.com/photo-1544717302-de2939b7ef71?w=1200&q=80&auto=format&fit=crop',stats:[{v:'7',l:'Provinces spanned'},{v:'500+',l:'Community volunteers'},{v:'120 ha',l:'Coastline restored'}],body:'<p>Ana Cruz began her environmental work in a single barangay in Samar. Four years later, the network she built \u2014 Dagat Natin \u2014 is the largest youth-led mangrove restoration initiative in Southeast Asia.</p><blockquote>\u201cRestoration is easy to start. Sustaining it for decades requires community ownership \u2014 not just community participation.\u201d</blockquote><p>To date, Dagat Natin chapters have restored approximately 120 hectares of coastal mangrove habitat across seven provinces, and the model is being studied by the DENR as a potential framework for national scaling.</p>'},
+  marco:{draft:true,headline:'Digitising 45 Barangays from Scratch',name:'Marco Lim',batch:'Batch 2022',role:'Co-Founder, Civic Technology',img:'https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1200&q=80&auto=format&fit=crop',stats:[{v:'45',l:'Barangays on platform'},{v:'70%',l:'Avg. processing time reduction'},{v:'2022',l:'Company founded'}],body:'<p>Marco Lim and his co-founder launched Sentro in 2022 with a single pilot: digitizing the barangay clearance process in one municipality in Cavite. Within six months, they had reduced average processing time from four days to under four hours.</p><blockquote>\u201cLocal government technology has to serve the official first. If the captain doesn\u2019t see the value, nothing gets implemented.\u201d</blockquote><p>Sentro now operates across 45 barangays in three provinces and has processed over 80,000 transactions since launch.</p>'},
+  diane:{draft:true,headline:'Mobile Clinics for Isolated Communities',name:'Diane Villanueva',batch:'Batch 2018',role:'Public Health Program Lead',img:'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1200&q=80&auto=format&fit=crop',stats:[{v:'3',l:'Provinces served'},{v:'12,000+',l:'Patients seen annually'},{v:'6',l:'Mobile clinic units'}],body:'<p>When Diane Villanueva completed her ATLAS fellowship, she returned to Lanao del Norte with a specific goal: to reach communities that had never had access to a licensed health practitioner.</p><blockquote>\u201cIn some communities we serve, we are the only medical contact a family has had in years. That changes how you think about what primary healthcare should mean.\u201d</blockquote><p>Abot Kalusugan sees over 12,000 patients annually and is now partnering with PhilHealth to integrate into the formal health system.</p>'},
+  ryan:{draft:true,headline:'Precision Farming, 35% Higher Yields',name:'Ryan Dela Cruz',batch:'Batch 2023',role:'Agricultural Innovation Specialist',img:'https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1200&q=80&auto=format&fit=crop',stats:[{v:'+35%',l:'Average yield increase'},{v:'8',l:'Cooperatives partnered'},{v:'Cagayan Valley',l:'Primary region'}],body:'<p>Ryan Dela Cruz didn\u2019t come from an agricultural background. He came from soil science \u2014 and that difference turned out to matter enormously when he began working with smallholder rice and corn farmers in Cagayan Valley.</p><blockquote>\u201cWe made the data collective. Eight cooperatives share the soil monitoring system together. Each pays a fraction. Each gets full value.\u201d</blockquote><p>After two growing seasons, participating cooperatives reported an average yield increase of 35% and a 22% reduction in fertilizer input costs.</p>'}
 };
 
-var CAL_EVS=[
-  {m:5,d:20,t:'Alumni Summit',evId:'summit',blue:false},
-  {m:6,d:8,t:'Masterclass',evId:'masterclass',blue:true},
-  {m:6,d:22,t:'Impact Forum',evId:'forum',blue:false},
-  {m:7,d:5,t:'Career Panel',evId:'panel',blue:true},
-  {m:7,d:18,t:'Enterprise WS',evId:'workshop',blue:false},
-  {m:8,d:2,t:'Visayas Meetup',evId:'meetup',blue:false}
-];
+var CAL_EVS=[]; /* built from EVENTS in renderContent() */
 
 var PAGES=['home','opportunities','events','stories'];
-var calY=2025,calM=5,activeOppUrl='#';
+var calY=new Date().getFullYear(),calM=new Date().getMonth(),activeOppUrl='#';
 
 /* Safe rich-text setter: allows only a small tag allowlist (p, strong, em, b, i, br)
    and strips all attributes/scripts/event handlers, so this stays safe even if the
@@ -1543,6 +1517,201 @@ function setSafeHTML(el,html){
     });
   })(src,el);
 }
+
+/* ── CONTENT RENDERING ───────────────────────────────────
+   Every card on the site is built from OPPS / EVENTS / STORIES above,
+   so each item only has to be written once. To hide an item without
+   deleting it, give it draft:true.
+   Dates are compared to today: past activities move to "Past activities",
+   opportunities past their deadline are marked Closed, and the home-page
+   metrics count what is actually open or scheduled.                      */
+var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function parseDate(s){
+  var m=/^([A-Za-z]+)\s+(\d{1,2}),\s*(\d{4})$/.exec(String(s||'').trim());
+  if(!m)return null;
+  var mi=MONTHS.indexOf(m[1]);
+  return mi<0?null:new Date(+m[3],mi,+m[2]);
+}
+function todayStart(){var t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate());}
+function shortDate(d){return MONTHS[d.getMonth()].slice(0,3)+' '+d.getDate()+', '+d.getFullYear();}
+function published(obj){
+  return Object.keys(obj).filter(function(k){return !obj[k].draft}).map(function(k){return {id:k,d:obj[k]}});
+}
+function isOppOpen(o){var dl=parseDate(o.deadline);return !dl||dl>=todayStart();} /* rolling = open */
+function mk(tag,cls,text){
+  var e=document.createElement(tag);
+  if(cls)e.className=cls;
+  if(text!=null)e.textContent=text;
+  return e;
+}
+var ARROW_SVG='<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function asCard(e,label,onOpen){
+  e.setAttribute('role','listitem');
+  e.tabIndex=0;
+  e.setAttribute('aria-label',label);
+  e.addEventListener('click',onOpen);
+  return e;
+}
+function chipClass(c){return c==='Online'?'chip-online':(c==='In-Person'?'chip-inperson':'chip-type')}
+function emptyState(title,text,linkText,onLink){
+  var box=mk('div','empty-state');
+  box.appendChild(mk('strong',null,title));
+  box.appendChild(mk('p',null,text));
+  if(linkText){
+    var b=mk('button','empty-link');
+    b.type='button';
+    b.innerHTML=ARROW_SVG;
+    b.insertBefore(document.createTextNode(linkText+' '),b.firstChild);
+    b.addEventListener('click',onLink);
+    box.appendChild(b);
+  }
+  return box;
+}
+function fillGrid(grid,nodes){
+  grid.textContent='';
+  nodes.forEach(function(n){grid.appendChild(n)});
+  grid.dataset.count=nodes.length;
+}
+
+function sortedOpps(){
+  var list=published(OPPS);
+  list.forEach(function(o){o.open=isOppOpen(o.d);o.dl=parseDate(o.d.deadline);});
+  return list.sort(function(a,b){
+    if(a.open!==b.open)return a.open?-1:1;
+    if(a.open){ /* soonest deadline first, rolling last */
+      if(!a.dl)return 1; if(!b.dl)return -1; return a.dl-b.dl;
+    }
+    return (b.dl||0)-(a.dl||0); /* most recently closed first */
+  });
+}
+function oppCard(o,preview){
+  var d=o.d,p=preview?'p-opp-':'opp-';
+  var card=asCard(mk('article',preview?'p-opp-card':'opp-card'),d.title+(o.open?'':' (closed)'),function(){openOpp(o.id)});
+  if(!o.open)card.classList.add('is-closed');
+  var thumb=mk('div',preview?'p-thumb':'opp-thumb');
+  thumb.setAttribute('aria-hidden','true');
+  var img=mk('img');img.src=d.thumb||d.heroImg;img.alt='';img.loading='lazy';
+  thumb.appendChild(img);
+  thumb.appendChild(mk('div',preview?'p-thumb-ov':'opp-thumb-ov'));
+  thumb.appendChild(mk('span',preview?'p-chip':'opp-chip',o.open?d.type:'Closed'));
+  card.appendChild(thumb);
+  var body=mk('div',preview?'p-opp-body':'opp-body');
+  body.appendChild(mk('p',p+'title',d.title));
+  body.appendChild(mk('p',p+'org',d.org));
+  if(d.summary)body.appendChild(mk('p',p+'desc',d.summary));
+  card.appendChild(body);
+  if(!preview){
+    card.dataset.cat=String(d.type||'').toLowerCase().replace(/s$/,'');
+    card.dataset.search=[d.title,d.org,d.type,d.location].concat(d.tags||[]).join(' ').toLowerCase();
+    var foot=mk('div','opp-foot');
+    var dlText=o.dl?shortDate(o.dl):d.deadline;
+    foot.appendChild(mk('span','opp-deadline',o.open?'Deadline: '+dlText:'Closed · '+dlText));
+    var more=mk('span','opp-more');more.innerHTML='View '+ARROW_SVG;
+    foot.appendChild(more);
+    card.appendChild(foot);
+  }
+  return card;
+}
+
+function sortedEvents(){
+  var list=published(EVENTS);
+  list.forEach(function(e){e.when=parseDate(e.d.date);});
+  return list.filter(function(e){return e.when}).sort(function(a,b){return a.when-b.when});
+}
+function evCard(e,preview){
+  var d=e.d,p=preview?'p-ev-':'ev-';
+  var card=asCard(mk('article',preview?'p-ev-card':'ev-card'),d.title,function(){openModal(e.id)});
+  if(e.past)card.classList.add('is-past');
+  var date=mk('div',p+'date');
+  date.appendChild(mk('span',p+'day',String(e.when.getDate()).padStart(2,'0')));
+  date.appendChild(mk('span',p+'month',MONTHS[e.when.getMonth()].slice(0,3)+' '+e.when.getFullYear()));
+  card.appendChild(date);
+  card.appendChild(mk(preview?'p':'h3',p+'title',d.title));
+  card.appendChild(mk('p',p+'desc',d.short||d.desc));
+  var chips=mk('div',preview?'p-chips':'ev-chips');
+  (d.chips||[]).forEach(function(c){chips.appendChild(mk('span',(preview?'p-chip-sm ':'ev-chip ')+chipClass(c),c))});
+  card.appendChild(chips);
+  return card;
+}
+
+function storyCard(s,preview){
+  var d=s.d;
+  var card=asCard(mk('article',preview?'p-story-card':'story-card'),d.headline,function(){openStory(s.id)});
+  var av=mk('div',(preview?'p-avatar ':'story-avatar ')+'story-avatar-photo');
+  av.setAttribute('aria-hidden','true');
+  var img=mk('img');img.src=d.img;img.alt='';img.loading='lazy';
+  av.appendChild(img);
+  card.appendChild(av);
+  if(preview){
+    card.appendChild(mk('span','p-name',d.headline));
+    card.appendChild(mk('p','p-role',d.name+(d.program?' · '+d.program:'')));
+    card.appendChild(mk('p','p-excerpt',d.excerpt||''));
+  } else {
+    card.appendChild(mk('span','story-headline',d.headline));
+    var by=mk('p','story-byline');
+    by.appendChild(mk('span','story-name',d.name));
+    if(d.program){by.appendChild(mk('span','story-byline-sep','·'));by.appendChild(mk('span','story-role',d.program));}
+    card.appendChild(by);
+    card.appendChild(mk('p','story-excerpt',d.excerpt||''));
+    var read=mk('span','story-read');read.setAttribute('aria-hidden','true');read.innerHTML='Read full story '+ARROW_SVG;
+    card.appendChild(read);
+  }
+  return card;
+}
+
+function setMetric(id,n,noun){
+  var box=document.getElementById(id);
+  if(!box)return;
+  box.hidden=n<1; /* a zero looks broken, so leave it out */
+  var num=box.querySelector('.count-up');
+  num.dataset.target=n;
+  num.textContent=n;
+  box.querySelector('.metric-num').setAttribute('aria-label',n+' '+noun);
+}
+
+function renderContent(){
+  var today=todayStart();
+
+  /* Opportunities */
+  var opps=sortedOpps();
+  fillGrid(document.getElementById('oppGrid'),opps.map(function(o){return oppCard(o,false)}));
+  fillGrid(document.getElementById('homeOppGrid'),opps.slice(0,3).map(function(o){return oppCard(o,true)}));
+
+  /* Activities */
+  var evs=sortedEvents();
+  evs.forEach(function(e){e.past=e.when<today});
+  var upcoming=evs.filter(function(e){return !e.past});
+  var past=evs.filter(function(e){return e.past}).reverse();
+  function noUpcoming(){
+    return emptyState('No upcoming activities yet',
+      'New sessions, summits and gatherings are posted here as soon as they are confirmed. Check back soon.',
+      past.length?'See past activities':null,
+      function(){showPage('events');setTimeout(function(){
+        var w=document.getElementById('evPastWrap');if(w)w.scrollIntoView({behavior:'smooth',block:'start'});
+      },60)});
+  }
+  fillGrid(document.getElementById('evUpcoming'),upcoming.length?upcoming.map(function(e){return evCard(e,false)}):[noUpcoming()]);
+  fillGrid(document.getElementById('evPast'),past.map(function(e){return evCard(e,false)}));
+  document.getElementById('evPastWrap').hidden=!past.length;
+  fillGrid(document.getElementById('homeEvGrid'),upcoming.length?upcoming.slice(0,3).map(function(e){return evCard(e,true)}):[noUpcoming()]);
+  CAL_EVS=evs.map(function(e){
+    return {y:e.when.getFullYear(),m:e.when.getMonth(),d:e.when.getDate(),t:e.d.calTitle||e.d.title,evId:e.id,blue:e.d.format==='Online'};
+  });
+
+  /* Stories */
+  var stories=published(STORIES);
+  fillGrid(document.getElementById('storyGrid'),stories.map(function(s){return storyCard(s,false)}));
+  fillGrid(document.getElementById('homeStoryGrid'),stories.slice(0,3).map(function(s){return storyCard(s,true)}));
+
+  /* Metrics: real counts */
+  setMetric('metricOpps',opps.filter(function(o){return o.open}).length,'open opportunities');
+  setMetric('metricEvents',evs.filter(function(e){
+    return e.when.getFullYear()===today.getFullYear()&&e.when.getMonth()===today.getMonth();
+  }).length,'activities this month');
+  var shown=document.querySelectorAll('.metrics-inner .metric:not([hidden])').length;
+  document.querySelector('.metrics-inner').dataset.count=shown;
+}
+renderContent();
 
 /* PAGE NAV */
 function showPage(id){
@@ -1616,7 +1785,12 @@ function openOpp(id){
   document.getElementById('d-title').textContent=d.title;
   document.getElementById('d-org').textContent=d.org;
   setSafeHTML(document.getElementById('d-body'),d.body);
-  document.getElementById('d-deadline').textContent=d.deadline;
+  var oppOpen=isOppOpen(d);
+  document.getElementById('d-deadline').textContent=oppOpen?d.deadline:d.deadline+' (closed)';
+  document.getElementById('d-chip').textContent=oppOpen?d.type:'Closed';
+  var cta=document.getElementById('d-cta');
+  cta.textContent=oppOpen?'Apply Now':'Visit program website';
+  cta.setAttribute('aria-label',(oppOpen?'Apply':'Visit program website')+' \u2014 opens in new tab');
   document.getElementById('d-duration').textContent=d.duration;
   document.getElementById('d-location').textContent=d.location;
   document.getElementById('d-funding').textContent=d.funding;
@@ -1845,7 +2019,7 @@ function renderCal(){
   for(var i=first-1;i>=0;i--){grid.appendChild(dimCell(prev-i));}
   for(var d=1;d<=dim;d++){
     var isToday=today.getFullYear()===calY&&today.getMonth()===calM&&today.getDate()===d;
-    var evs=CAL_EVS.filter(function(e){return e.m===calM&&e.d===d});
+    var evs=CAL_EVS.filter(function(e){return e.y===calY&&e.m===calM&&e.d===d});
     var cell=document.createElement('div');
     cell.className='cal-cell'+(isToday?' today':'')+(evs.length?' has-ev':'');
     var num=document.createElement('p');
@@ -2169,8 +2343,10 @@ document.addEventListener('keydown',function(e){
     pl.addEventListener('transitionend', function handler(){
       pl.classList.add('pl-hidden');
       pl.removeEventListener('transitionend', handler);
-      // Show welcome modal after preloader fully exits
-      showWelcomeModal();
+      // Show welcome modal after preloader fully exits — first visit only
+      var seen=false;
+      try{seen=localStorage.getItem('atlasWelcomeSeen')==='1';}catch(e){}
+      if(!seen)showWelcomeModal();
     });
   }
 
@@ -2237,6 +2413,7 @@ function showWelcomeModal(){
   }, 220);
 
   function hideModal(){
+    try{localStorage.setItem('atlasWelcomeSeen','1');}catch(e){}
     overlay.classList.remove('wm-visible');
     overlay.classList.add('wm-hiding');
     overlay.addEventListener('transitionend', function handler(){
