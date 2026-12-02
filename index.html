@@ -833,6 +833,25 @@ body{color:var(--c-ink)}
   .metrics-inner[data-count="2"] .metric:not([hidden])~.metric:not([hidden]){border-left:1px solid var(--c-border);padding-left:var(--sp-3)}
   .metrics-inner[data-count="2"] .metric:first-child{padding-right:var(--sp-2)}
 }
+/* ── PHONE NAVIGATION: bottom tab bar ────────────────────── */
+.tabbar,.nav-search{display:none}
+@media(max-width:768px){
+  .nav-toggle,.nav-links,.nav-links.is-open{display:none!important}
+  .nav-search{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border:1.5px solid var(--c-border-2);border-radius:10px;background:#fff;color:var(--c-primary);cursor:pointer}
+  .nav-search:focus-visible{outline:2px solid var(--c-primary);outline-offset:2px}
+  .tabbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:550;
+    background:rgba(255,255,255,.97);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    border-top:1px solid var(--c-border);box-shadow:0 -6px 20px rgba(4,31,63,.08);
+    padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+  body{padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
+  .scroll-top-btn{bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;padding:3px 0;text-decoration:none;font-size:.7rem;font-weight:600;color:var(--c-subtle);position:relative;-webkit-tap-highlight-color:transparent}
+.tab-ic{width:56px;height:30px;border-radius:15px;display:flex;align-items:center;justify-content:center;transition:background var(--ease)}
+.tab.is-on{color:var(--c-primary)}
+.tab.is-on .tab-ic{background:var(--c-primary-tint)}
+.tab:focus-visible{outline:2px solid var(--c-primary);outline-offset:-2px;border-radius:10px}
+.tab-badge{position:absolute;top:0;left:calc(50% + 10px);background:var(--c-secondary);color:#fff;font-size:.62rem;font-weight:700;line-height:1.45;border-radius:10px;padding:0 6px;min-width:18px;text-align:center}
 /* ── CONTENT STATES (rendered from data) ──────────────────── */
 .opp-card .opp-body{flex:1}
 .p-opp-desc{display:none;font-size:.9rem;color:var(--c-ink-2);line-height:1.65;margin-top:var(--sp-2)}
@@ -1261,6 +1280,9 @@ body{color:var(--c-ink)}
       <li><a href="#" data-page="events" onclick="showPage('events');return false">Activities</a></li>
       <li><a href="#" data-page="stories" onclick="showPage('stories');return false">Alumni Stories</a></li>
     </ul>
+    <button type="button" class="nav-search" onclick="headerSearch()" aria-label="Search the Hub">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.8"/><path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
     <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks" onclick="toggleNav()">
       <span></span><span></span><span></span>
     </button>
@@ -1558,6 +1580,13 @@ body{color:var(--c-ink)}
     </div>
   </section>
 </div>
+
+<nav class="tabbar" id="tabbar" aria-label="Sections">
+  <a class="tab is-on" href="#" data-page="home" aria-current="page" onclick="tabGo('home');return false"><span class="tab-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 20 20"><path d="M3 9l7-6 7 6v8a1 1 0 0 1-1 1h-4v-5H8v5H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><span class="tab-label">Home</span></a>
+  <a class="tab" href="#opportunities" data-page="opportunities" onclick="tabGo('opportunities');return false"><span class="tab-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 20 20"><rect x="2.5" y="6.5" width="15" height="10.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M7 6.5V5a3 3 0 0 1 6 0v1.5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></span><span class="tab-badge" id="tabOppBadge" hidden></span><span class="tab-label">Opportunities</span></a>
+  <a class="tab" href="#activities" data-page="events" onclick="tabGo('events');return false"><span class="tab-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 20 20"><rect x="2.5" y="4" width="15" height="13.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M2.5 8.5h15M6.5 2v4M13.5 2v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="tab-label">Activities</span></a>
+  <a class="tab" href="#stories" data-page="stories" onclick="tabGo('stories');return false"><span class="tab-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 20 20"><path d="M4 3h12a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H8l-4 3V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span><span class="tab-label">Stories</span></a>
+</nav>
 
 <footer role="contentinfo">
   <div class="f-inner">
@@ -1958,6 +1987,8 @@ function renderContent(){
     return e.when.getFullYear()===today.getFullYear()&&e.when.getMonth()===today.getMonth();
   }).length,'activities this month');
   renderHeroSnapshot(opps,evs,stories);
+  var tb=document.getElementById('tabOppBadge'),openN=opps.filter(function(o){return o.open&&o.status==='Open'}).length;
+  if(tb){tb.textContent=openN;tb.hidden=!openN;tb.parentNode.setAttribute('aria-label','Opportunities'+(openN?', '+openN+' open':''))}
   var shown=document.querySelectorAll('.metrics-inner .metric:not([hidden])').length;
   document.querySelector('.metrics-inner').dataset.count=shown;
 }
@@ -2573,6 +2604,43 @@ function shareCurrent(btn){
     navigator.clipboard.writeText(url).then(function(){done('Link copied')},function(){done('Copy the address bar link')});
   } else done('Copy the address bar link');
 }
+
+
+/* ── PHONE NAVIGATION ────────────────────────────────────
+   Bottom tabs: tapping the current tab returns to its list (from an
+   opened item) or scrolls to the top. The header search button opens
+   the search that fits the page you're on.                          */
+function tabGo(page){
+  if(page==='opportunities'&&pageIsActive('opportunities')&&document.getElementById('opp-detail').classList.contains('is-active')){closeOpp();return}
+  if(page==='stories'&&pageIsActive('stories')&&document.getElementById('story-detail').classList.contains('is-active')){closeStory();return}
+  if(pageIsActive(page)){window.scrollTo({top:0,behavior:'smooth'});return}
+  showPage(page);
+}
+function syncTabs(){
+  var cur=['home','opportunities','events','stories'].filter(pageIsActive)[0];
+  document.querySelectorAll('#tabbar .tab').forEach(function(t){
+    var on=t.dataset.page===cur;
+    t.classList.toggle('is-on',on);
+    if(on)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current');
+  });
+}
+function headerSearch(){
+  if(pageIsActive('opportunities')&&!document.getElementById('opp-detail').classList.contains('is-active')){
+    var o=document.getElementById('oppSearch');
+    o.focus();o.scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+  if(!pageIsActive('home'))showPage('home');
+  var i=document.getElementById('siteSearchInput');
+  i.focus({preventScroll:true});
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+(function(){
+  if(!window.MutationObserver)return;
+  var mo=new MutationObserver(syncTabs);
+  document.querySelectorAll('.page').forEach(function(pg){mo.observe(pg,{attributes:true,attributeFilter:['class']})});
+  syncTabs();
+})();
 
 /* KEYBOARD */
 document.addEventListener('keydown',function(e){
