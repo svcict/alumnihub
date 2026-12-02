@@ -4,6 +4,16 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>ATLAS Hub</title>
+<meta name="description" content="Opportunities, activities and stories for ATLAS alumni, steward leaders across the Philippines and Southeast Asia."/>
+<!-- Link previews (Facebook, Messenger, Viber, LinkedIn). Update these addresses if the site moves to its own domain. -->
+<meta property="og:type" content="website"/>
+<meta property="og:site_name" content="ATLAS Hub"/>
+<meta property="og:title" content="ATLAS Hub: Where steward leaders grow"/>
+<meta property="og:description" content="Opportunities, activities and stories for ATLAS alumni, steward leaders across the Philippines and Southeast Asia."/>
+<meta property="og:image" content="https://svcict.github.io/alumnihub/Homecoming.jpg"/>
+<meta property="og:image:alt" content="ATLAS alumni gathered at a homecoming event"/>
+<meta property="og:url" content="https://svcict.github.io/alumnihub/"/>
+<meta name="twitter:card" content="summary_large_image"/>
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"/>
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -77,6 +87,9 @@ h1,h2,h3,h4{font-family:var(--font-heading);font-weight:900;line-height:1.06;let
 .btn-blue:hover{background:var(--c-primary-hover);box-shadow:0 6px 24px rgba(4,51,255,.32)}
 .btn-orange{background:var(--c-secondary);color:#fff}
 .btn-orange:hover{background:var(--c-secondary-hover);box-shadow:0 6px 24px rgba(255,123,0,.32)}
+.btn-white{background:#fff;color:var(--c-primary)}
+.btn-white:hover{background:#F2F4FF;box-shadow:0 6px 24px rgba(12,13,18,.18)}
+.cta-note{margin-top:var(--sp-3);font-size:.78rem;color:rgba(255,255,255,.6);line-height:1.6}
 .btn-ghost-dark{background:transparent;color:rgba(255,255,255,.75);border:1.5px solid rgba(255,255,255,.2)}
 .btn-ghost-dark:hover{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.4);color:#fff}
 .btn-outline{background:transparent;color:var(--c-ink-2);border:1.5px solid var(--c-border-2)}
@@ -748,6 +761,8 @@ footer{background:rgba(245,245,243,.96);border-top:1px solid var(--c-border-2);p
 .opp-card.is-closed .opp-chip,.p-opp-card.is-closed .p-chip{background:#4A4E5A}
 .opp-card.is-closed img,.p-opp-card.is-closed img{filter:grayscale(.7)}
 .opp-card.is-closed .opp-deadline{color:var(--c-muted)}
+.opp-card.is-soon .opp-chip,.p-opp-card.is-soon .p-chip{background:#D92D20}
+.opp-card.is-soon .opp-deadline{color:#B42318;font-weight:700}
 .metrics-inner[data-count="2"]{grid-template-columns:repeat(2,1fr)}
 .metrics-inner[data-count="1"]{grid-template-columns:1fr}
 
@@ -1140,6 +1155,7 @@ footer{background:rgba(245,245,243,.96);border-top:1px solid var(--c-border-2);p
     </div>
     <div class="modal-foot">
       <button class="btn btn-outline" onclick="closeModal()">Close</button>
+      <button type="button" class="btn btn-outline" id="modalIcsBtn">Add to calendar</button>
       <a id="modalVisitLink" href="#" target="_blank" rel="noopener noreferrer"
          class="btn btn-orange" aria-label="Visit event page — opens in new tab">
         Visit Link
@@ -1180,7 +1196,7 @@ footer{background:rgba(245,245,243,.96);border-top:1px solid var(--c-border-2);p
           <span class="hero-eyebrow-text">ATLAS Alumni Network</span>
         </div>
         <h1 class="t-display">Where steward<br>leaders <em class="accent">grow.</em></h1>
-        <p class="hero-lead">Learn more about fellow alumni, discover opportunities for leadership and professional growth, access learning and enrichment resources, and stay engaged with the ATLAS community. Whether you're exploring new pathways, seeking collaborations, or looking to give back, ATLAS Hub is designed to support your continued journey as a steward leader.</p>
+        <p class="hero-lead">Discover opportunities for leadership and professional growth, connect with fellow alumni, and stay engaged with the ATLAS community, wherever your journey as a steward leader takes you.</p>
         <div class="hero-actions">
           <button class="btn btn-blue" onclick="showPage('opportunities')">Explore Opportunities</button>
           <button class="btn btn-ghost-dark" onclick="showPage('stories')">Alumni Stories</button>
@@ -1270,8 +1286,10 @@ footer{background:rgba(245,245,243,.96);border-top:1px solid var(--c-border-2);p
       <h2 class="cta-h" id="home-cta-h">Your next chapter starts here.</h2>
       <p class="cta-p">ATLAS Hub brings together alumni committed to leadership and community impact. Access opportunities, connect with peers, and advance shared prosperity.</p>
       <div class="cta-btns">
+        <a class="btn btn-white" href="mailto:atlas@ayalafoundation.org?subject=Alumni%20info%20update&amp;body=Name%3A%0AATLAS%20program%20and%20batch%3A%0ACurrent%20role%20and%20organization%3A%0ACity%20%2F%20country%3A%0ABest%20way%20to%20reach%20me%3A%0A">Update your alumni info</a>
         <button class="btn btn-ghost-dark" onclick="showPage('opportunities')">Browse Opportunities</button>
       </div>
+      <p class="cta-note">Opens an email to the ATLAS team. Keeping your details current means we can reach you with opportunities and invitations.</p>
     </div>
   </section>
 </div>
@@ -1438,7 +1456,8 @@ footer{background:rgba(245,245,243,.96);border-top:1px solid var(--c-border-2);p
       <p class="cta-over">Join the Network</p>
       <h2 class="cta-h" id="sub-cta-h">Your next chapter starts here.</h2>
       <p class="cta-p">ATLAS Hub connects alumni with opportunities, peers, and resources to deepen their impact.</p>
-      <div class="cta-btns"><button class="btn btn-ghost-dark" onclick="showPage('home')">Return to Home</button></div>
+      <div class="cta-btns"><a class="btn btn-white" href="mailto:atlas@ayalafoundation.org?subject=Alumni%20info%20update&amp;body=Name%3A%0AATLAS%20program%20and%20batch%3A%0ACurrent%20role%20and%20organization%3A%0ACity%20%2F%20country%3A%0ABest%20way%20to%20reach%20me%3A%0A">Update your alumni info</a><button class="btn btn-ghost-dark" onclick="showPage('home')">Back to Home</button></div>
+      <p class="cta-note">Opens an email to the ATLAS team. Keeping your details current means we can reach you with opportunities and invitations.</p>
     </div>
   </section>
 </div>
@@ -1575,7 +1594,8 @@ function fillGrid(grid,nodes){
 
 function sortedOpps(){
   var list=published(OPPS);
-  list.forEach(function(o){o.open=isOppOpen(o.d);o.dl=parseDate(o.d.deadline);});
+  var today=todayStart();
+  list.forEach(function(o){o.open=isOppOpen(o.d);o.dl=parseDate(o.d.deadline);o.daysLeft=o.dl?Math.round((o.dl-today)/864e5):null;o.soon=o.open&&o.daysLeft!==null&&o.daysLeft<=30;});
   return list.sort(function(a,b){
     if(a.open!==b.open)return a.open?-1:1;
     if(a.open){ /* soonest deadline first, rolling last */
@@ -1588,12 +1608,13 @@ function oppCard(o,preview){
   var d=o.d,p=preview?'p-opp-':'opp-';
   var card=asCard(mk('article',preview?'p-opp-card':'opp-card'),d.title+(o.open?'':' (closed)'),function(){openOpp(o.id)});
   if(!o.open)card.classList.add('is-closed');
+  if(o.soon)card.classList.add('is-soon');
   var thumb=mk('div',preview?'p-thumb':'opp-thumb');
   thumb.setAttribute('aria-hidden','true');
   var img=mk('img');img.src=d.thumb||d.heroImg;img.alt='';img.loading='lazy';
   thumb.appendChild(img);
   thumb.appendChild(mk('div',preview?'p-thumb-ov':'opp-thumb-ov'));
-  thumb.appendChild(mk('span',preview?'p-chip':'opp-chip',o.open?d.type:'Closed'));
+  thumb.appendChild(mk('span',preview?'p-chip':'opp-chip',o.open?(o.soon?'Closing soon':d.type):'Closed'));
   card.appendChild(thumb);
   var body=mk('div',preview?'p-opp-body':'opp-body');
   body.appendChild(mk('p',p+'title',d.title));
@@ -1605,7 +1626,8 @@ function oppCard(o,preview){
     card.dataset.search=[d.title,d.org,d.type,d.location].concat(d.tags||[]).join(' ').toLowerCase();
     var foot=mk('div','opp-foot');
     var dlText=o.dl?shortDate(o.dl):d.deadline;
-    foot.appendChild(mk('span','opp-deadline',o.open?'Deadline: '+dlText:'Closed · '+dlText));
+    var dlLabel=!o.open?'Closed · '+dlText:(o.soon?(o.daysLeft===0?'Closes today':'Closes in '+o.daysLeft+' day'+(o.daysLeft===1?'':'s'))+' · '+dlText:'Deadline: '+dlText);
+    foot.appendChild(mk('span','opp-deadline',dlLabel));
     var more=mk('span','opp-more');more.innerHTML='View '+ARROW_SVG;
     foot.appendChild(more);
     card.appendChild(foot);
@@ -1895,12 +1917,56 @@ function openModal(evId){
     visitLink.href=d.url;
     visitLink.setAttribute('aria-label','Visit '+d.title+' page \u2014 opens in new tab');
   }
+  var icsBtn=document.getElementById('modalIcsBtn');
+  var evDay=parseDate(d.date);
+  icsBtn.style.display=(evDay&&evDay>=todayStart())?'':'none';
+  icsBtn.onclick=function(){downloadIcs(evId)};
   var modal=document.getElementById('evModal');
   evModalTrigger=document.activeElement;
   modal.classList.add('is-open');
   modal.removeAttribute('aria-hidden');
   document.body.style.overflow='hidden';
   setTimeout(function(){modal.querySelector('.modal-close').focus();},50);
+}
+/* ── ADD TO CALENDAR (.ics) ──────────────────────────────
+   Times in EVENTS are Philippine time (UTC+8, no daylight saving).
+   Works with Google Calendar, Outlook and Apple Calendar.            */
+function parseClock(t){
+  var m=/(\d{1,2}):(\d{2})\s*([AP]M)/i.exec(t||'');
+  if(!m)return null;
+  var h=+m[1]%12;if(m[3].toUpperCase()==='PM')h+=12;
+  return {h:h,min:+m[2]};
+}
+function icsStamp(day,clock){
+  var d=new Date(Date.UTC(day.getFullYear(),day.getMonth(),day.getDate(),clock.h-8,clock.min));
+  return d.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
+}
+function icsText(v){return String(v||'').replace(/\\/g,'\\\\').replace(/;/g,'\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n')}
+function downloadIcs(evId){
+  var d=EVENTS[evId],day=d&&parseDate(d.date);
+  if(!day)return;
+  var parts=String(d.time||'').split(/\s*[\u2013\u2014-]\s*(?=\d)/);
+  var start=parseClock(parts[0]),end=parseClock(parts[1]);
+  var when;
+  if(start){
+    if(!end)end={h:start.h+1,min:start.min};
+    when=['DTSTART:'+icsStamp(day,start),'DTEND:'+icsStamp(day,end)];
+  } else {
+    var next=new Date(day.getFullYear(),day.getMonth(),day.getDate()+1);
+    var ymd=function(x){return x.getFullYear()+String(x.getMonth()+1).padStart(2,'0')+String(x.getDate()).padStart(2,'0')};
+    when=['DTSTART;VALUE=DATE:'+ymd(day),'DTEND;VALUE=DATE:'+ymd(next)];
+  }
+  var desc=d.desc+(d.url&&d.url!=='#'?'\n\n'+d.url:'');
+  var lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//ATLAS Hub//Activities//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH',
+    'BEGIN:VEVENT','UID:'+evId+'-'+day.getFullYear()+'@atlas-hub',
+    'DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'')]
+    .concat(when,['SUMMARY:'+icsText(d.title),'LOCATION:'+icsText(d.location),'DESCRIPTION:'+icsText(desc),'END:VEVENT','END:VCALENDAR']);
+  var blob=new Blob([lines.join('\r\n')+'\r\n'],{type:'text/calendar;charset=utf-8'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=d.title.replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'').toLowerCase()+'.ics';
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},1000);
 }
 function closeModal(){
   var modal=document.getElementById('evModal');
