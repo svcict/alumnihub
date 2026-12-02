@@ -480,13 +480,19 @@ h1,h2,h3,h4{font-family:var(--font-heading);font-weight:900;line-height:1.06;let
 .cta-btns{display:flex;gap:var(--sp-2);justify-content:center;flex-wrap:wrap}
 
 /* FOOTER */
-footer{background:rgba(245,245,243,.96);border-top:1px solid var(--c-border-2);padding:var(--sp-7) var(--sp-8);display:flex;align-items:center;justify-content:space-between;gap:var(--sp-5);flex-wrap:wrap}
-.footer-logo{display:flex;align-items:center;cursor:pointer;text-decoration:none;border-radius:var(--r-xs)}
-.footer-logo-img{height:36px;width:auto;mix-blend-mode:multiply;object-fit:contain}
-.f-links{display:flex;gap:var(--sp-4);flex-wrap:wrap}
-.f-links a{font-size:.8rem;color:var(--c-muted);text-decoration:none;font-weight:500;transition:color var(--ease)}
-.f-links a:hover{color:var(--c-secondary)}
-.f-copy{font-size:.73rem;color:var(--c-subtle)}
+footer{background:#00264B;color:#fff;padding:var(--sp-7) var(--sp-8) var(--sp-4)}
+.f-inner{max-width:1112px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:var(--sp-6)}
+.f-h{font-family:var(--font);font-size:1.3rem;font-weight:700;letter-spacing:0;color:#fff;margin-bottom:var(--sp-3);position:relative;padding-bottom:var(--sp-2)}
+.f-h::after{content:'';position:absolute;left:0;bottom:0;width:110px;height:2px;background:var(--c-secondary)}
+.f-contact,.f-links{list-style:none;margin:0;padding:0}
+.f-contact li{display:flex;align-items:flex-start;gap:var(--sp-2);font-size:.92rem;line-height:1.45;color:#fff;margin-bottom:var(--sp-2)}
+.f-contact a{color:#fff;text-decoration:none}
+.f-contact a:hover{color:var(--c-secondary)}
+.f-ico{color:var(--c-secondary);flex-shrink:0;display:inline-flex;width:20px;margin-top:1px}
+.f-links{display:grid;grid-template-columns:repeat(2,max-content);column-gap:var(--sp-6);row-gap:14px}
+.f-links a{font-size:.92rem;font-weight:700;color:#fff;text-decoration:none;transition:color var(--ease)}
+.f-links a:hover,.f-links a:focus-visible{color:var(--c-secondary)}
+.f-copy{max-width:1112px;margin:var(--sp-6) auto 0;padding-top:var(--sp-3);border-top:1px solid rgba(255,255,255,.14);font-size:.75rem;color:rgba(255,255,255,.6)}
 #sub-cta{display:none}
 
 /* SCROLL TO TOP */
@@ -537,7 +543,8 @@ footer{background:rgba(245,245,243,.96);border-top:1px solid var(--c-border-2);p
   .metrics-inner{padding:var(--sp-7) var(--sp-3);grid-template-columns:1fr 1fr;row-gap:var(--sp-5)}
   .metric:nth-child(3){border-left:none;padding-left:0;grid-column:1/-1}
   .cta-section{padding:var(--sp-8) var(--sp-3)}
-  footer{padding:var(--sp-6) var(--sp-3);flex-direction:column;align-items:flex-start}
+  footer{padding:var(--sp-6) var(--sp-3) var(--sp-4)}
+  .f-inner{grid-template-columns:1fr;gap:var(--sp-5)}
   .detail-hero{height:240px}
   .detail-gallery{grid-template-columns:1fr}
   .story-hero{height:280px}
@@ -1463,16 +1470,27 @@ footer{background:rgba(245,245,243,.96);border-top:1px solid var(--c-border-2);p
 </div>
 
 <footer role="contentinfo">
-  <a class="footer-logo" href="#" onclick="showPage('home');return false" aria-label="ATLAS — homepage">
-    <img src="atlas-logo-nav.png" alt="ATLAS" class="footer-logo-img"/>
-  </a>
-  <nav class="f-links" aria-label="Footer navigation">
-    <a href="#" onclick="showPage('opportunities');return false">Opportunities</a>
-    <a href="#" onclick="showPage('events');return false">Activities</a>
-    <a href="#" onclick="showPage('stories');return false">Alumni Stories</a>
-    <a href="https://ayalafoundation.org/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
-    <a href="mailto:atlas@ayalafoundation.org">atlas@ayalafoundation.org</a>
-  </nav>
+  <div class="f-inner">
+    <section class="f-col" aria-labelledby="f-contact-h">
+      <h2 class="f-h" id="f-contact-h">Contact Information</h2>
+      <ul class="f-contact">
+        <li><span class="f-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span><span>4th Floor of 6767 Ayala Makati Stock Exchange Building<br>Brgy. Bel-air Makati City</span></li>
+        <li><span class="f-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span><a href="tel:+63277598288">(+632) 7759 8288</a></li>
+        <li><span class="f-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-8 5-8-5V6l8 5 8-5z"/></svg></span><a href="mailto:atlas@ayalafoundation.org">atlas@ayalafoundation.org</a></li>
+      </ul>
+    </section>
+    <nav class="f-col" aria-labelledby="f-links-h">
+      <h2 class="f-h" id="f-links-h">Quick Links</h2>
+      <ul class="f-links">
+        <li><a href="#" onclick="showPage('opportunities');return false">Opportunities</a></li>
+        <li><a href="#" onclick="showPage('events');return false">Activities</a></li>
+        <li><a href="#" onclick="showPage('stories');return false">Alumni Stories</a></li>
+        <li><a href="mailto:atlas@ayalafoundation.org">Contact Us</a></li>
+        <li><a href="https://ayalafoundation.org/careers/" target="_blank" rel="noopener noreferrer">Careers</a></li>
+        <li><a href="https://ayalafoundation.org/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a></li>
+      </ul>
+    </nav>
+  </div>
   <p class="f-copy">&copy; 2026 ATLAS Hub. All rights reserved.</p>
 </footer>
 
