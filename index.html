@@ -491,8 +491,8 @@ h1,h2,h3,h4{font-family:var(--font-heading);font-weight:800;line-height:1.08;let
 
 /* FOOTER */
 footer{background:var(--c-surface);border-top:1px solid var(--c-border-2);color:var(--c-ink);padding:var(--sp-7) var(--sp-8) var(--sp-4)}
-.f-inner{max-width:1112px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) auto;gap:var(--sp-6);align-items:start}
-.f-seal img{display:block;height:150px;width:auto}
+.f-inner{max-width:1112px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:var(--sp-6);align-items:start}
+.f-seal img{display:block;height:96px;width:auto}
 .f-h{font-family:var(--font);font-size:1.3rem;font-weight:700;letter-spacing:0;color:var(--c-ink);margin-bottom:var(--sp-3);position:relative;padding-bottom:var(--sp-2)}
 .f-h::after{content:'';position:absolute;left:0;bottom:0;width:110px;height:2px;background:var(--c-accent)}
 .f-contact,.f-links{list-style:none;margin:0;padding:0}
@@ -503,13 +503,19 @@ footer{background:var(--c-surface);border-top:1px solid var(--c-border-2);color:
 .f-links{display:grid;grid-template-columns:repeat(2,max-content);column-gap:var(--sp-6);row-gap:14px}
 .f-links a{font-size:.92rem;font-weight:700;color:var(--c-ink);text-decoration:none;transition:color var(--ease)}
 .f-links a:hover,.f-links a:focus-visible{color:var(--c-secondary)}
-.f-bottom{max-width:1112px;margin:var(--sp-6) auto 0;padding-top:var(--sp-3);border-top:1px solid var(--c-border-2);display:flex;align-items:center;gap:var(--sp-3)}
+.f-brand{max-width:1112px;margin:var(--sp-6) auto 0;padding-top:var(--sp-5);border-top:1px solid var(--c-border-2);display:flex;align-items:center;flex-wrap:wrap;gap:var(--sp-4) var(--sp-5)}
 .f-logo{display:inline-flex;border-radius:var(--r-xs)}
-.f-logo img{height:44px;width:auto;display:block}
-.f-logo-af img{height:36px}
-.f-logo-div{width:1px;height:36px;background:var(--c-border-2);flex-shrink:0}
-.f-bottom .f-copy{margin-left:var(--sp-2)}
-@media(max-width:560px){.f-bottom{flex-wrap:wrap;row-gap:var(--sp-2)}.f-logo-af img{height:30px}.f-bottom .f-copy{flex-basis:100%;margin-left:0}}
+.f-logo-atlas img{height:108px;width:auto;display:block}
+.f-logo-af img{height:72px;width:auto;display:block}
+.f-logo-div{width:1px;height:72px;background:var(--c-border-2);flex-shrink:0}
+.f-bottom{max-width:1112px;margin:var(--sp-5) auto 0;padding-top:var(--sp-3);border-top:1px solid var(--c-border-2)}
+@media(max-width:560px){
+  .f-brand{gap:12px;flex-wrap:nowrap}
+  .f-logo-atlas img{height:64px}
+  .f-logo-af img{height:40px}
+  .f-logo-div{height:40px}
+  .f-seal img{height:60px}
+}
 .f-copy{font-size:.75rem;color:var(--c-muted)}
 #sub-cta{display:none}
 
@@ -566,7 +572,6 @@ footer{background:var(--c-surface);border-top:1px solid var(--c-border-2);color:
   .cta-section{padding:var(--sp-8) var(--sp-3)}
   footer{padding:var(--sp-6) var(--sp-3) var(--sp-4)}
   .f-inner{grid-template-columns:1fr;gap:var(--sp-5)}
-  .f-seal img{height:130px}
   .detail-hero{height:240px}
   .detail-gallery{grid-template-columns:1fr}
   .story-hero{height:280px}
@@ -1650,18 +1655,21 @@ body.sheet-open{overflow:hidden}
         <li><a href="https://ayalafoundation.org/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a></li>
       </ul>
     </nav>
-    <div class="f-seal">
-      <img src="npc-dpo-dps-seal.png" width="138" height="194" alt="National Privacy Commission DPO/DPS registration seal: Registered" loading="lazy"/>
-    </div>
   </div>
-  <div class="f-bottom">
-    <a class="f-logo" href="#" onclick="showPage('home');window.scrollTo({top:0,behavior:'smooth'});return false" aria-label="ATLAS Hub home">
+  <div class="f-brand">
+    <a class="f-logo f-logo-atlas" href="#" onclick="showPage('home');window.scrollTo({top:0,behavior:'smooth'});return false" aria-label="ATLAS Hub home">
       <img src="atlas-logo-nav.png" alt="ATLAS" width="237" height="240"/>
     </a>
     <span class="f-logo-div" aria-hidden="true"></span>
     <a class="f-logo f-logo-af" href="https://ayalafoundation.org/" target="_blank" rel="noopener noreferrer" aria-label="Ayala Foundation website (opens in a new tab)">
       <img src="ayala-foundation-logo.png" alt="Ayala Foundation" width="1363" height="352"/>
     </a>
+    <span class="f-logo-div" aria-hidden="true"></span>
+    <div class="f-seal">
+      <img src="npc-dpo-dps-seal.png" width="138" height="194" alt="National Privacy Commission DPO/DPS registration seal: Registered" loading="lazy"/>
+    </div>
+  </div>
+  <div class="f-bottom">
     <p class="f-copy">&copy; 2026 ATLAS Hub. All rights reserved.</p>
   </div>
 </footer>
