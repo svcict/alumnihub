@@ -496,6 +496,10 @@ footer{background:var(--c-surface);border-top:1px solid var(--c-border-2);color:
 .f-bottom{max-width:1112px;margin:var(--sp-6) auto 0;padding-top:var(--sp-3);border-top:1px solid var(--c-border-2);display:flex;align-items:center;gap:var(--sp-3)}
 .f-logo{display:inline-flex;border-radius:var(--r-xs)}
 .f-logo img{height:44px;width:auto;display:block}
+.f-logo-af img{height:36px}
+.f-logo-div{width:1px;height:36px;background:var(--c-border-2);flex-shrink:0}
+.f-bottom .f-copy{margin-left:var(--sp-2)}
+@media(max-width:560px){.f-bottom{flex-wrap:wrap;row-gap:var(--sp-2)}.f-logo-af img{height:30px}.f-bottom .f-copy{flex-basis:100%;margin-left:0}}
 .f-copy{font-size:.75rem;color:var(--c-muted)}
 #sub-cta{display:none}
 
@@ -1551,6 +1555,10 @@ footer{background:var(--c-surface);border-top:1px solid var(--c-border-2);color:
   <div class="f-bottom">
     <a class="f-logo" href="#" onclick="showPage('home');window.scrollTo({top:0,behavior:'smooth'});return false" aria-label="ATLAS Hub home">
       <img src="atlas-logo-nav.png" alt="ATLAS" width="237" height="240"/>
+    </a>
+    <span class="f-logo-div" aria-hidden="true"></span>
+    <a class="f-logo f-logo-af" href="https://ayalafoundation.org/" target="_blank" rel="noopener noreferrer" aria-label="Ayala Foundation website (opens in a new tab)">
+      <img src="ayala-foundation-logo.png" alt="Ayala Foundation" width="1363" height="352"/>
     </a>
     <p class="f-copy">&copy; 2026 ATLAS Hub. All rights reserved.</p>
   </div>
