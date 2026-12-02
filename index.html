@@ -68,16 +68,16 @@ h1,h2,h3,h4{font-family:var(--font-heading);font-weight:900;line-height:1.06;let
 @keyframes fadeUp{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
 
 /* HERO */
-.hero{position:relative;min-height:min(720px,calc(100vh - 160px));display:flex;align-items:center;overflow:hidden;background:#0a0d1a}
+.hero{position:relative;z-index:3;min-height:min(720px,calc(100vh - 160px));display:flex;align-items:center;background:#0a0d1a}
 .hero-bg{position:absolute;inset:0;background-image:url('Homecoming.jpg');background-size:cover;background-position:center;opacity:.28}
 .hero-overlay{position:absolute;inset:0;background:linear-gradient(105deg,rgba(4,51,255,.55) 0%,rgba(4,51,255,.2) 45%,rgba(0,0,0,0) 70%),linear-gradient(to top,rgba(0,0,0,.5) 0%,transparent 60%)}
-.hero-inner{position:relative;z-index:2;max-width:1240px;margin:0 auto;width:100%;padding:var(--sp-10) var(--sp-8);display:grid;grid-template-columns:1fr 380px;gap:var(--sp-12);align-items:center}
-.hero-eyebrow{display:inline-flex;align-items:center;gap:var(--sp-2);margin-bottom:var(--sp-5)}
+.hero-inner{position:relative;z-index:2;max-width:1240px;margin:0 auto;width:100%;padding:var(--sp-7) var(--sp-8);display:grid;grid-template-columns:1fr 380px;gap:var(--sp-12);align-items:center}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:var(--sp-2);margin-bottom:var(--sp-3)}
 .hero-eyebrow-line{width:32px;height:1px;background:var(--c-secondary);flex-shrink:0}
 .hero-eyebrow-text{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6)}
 .hero h1{font-size:clamp(2.8rem,5.2vw,5rem);color:#fff;margin-bottom:var(--sp-4);font-weight:900;letter-spacing:.06em;line-height:1.03}
 .hero h1 .accent{color:var(--c-secondary);font-style:italic}
-.hero-lead{font-size:1.05rem;color:rgba(255,255,255,.58);line-height:1.8;margin-bottom:var(--sp-7);max-width:480px}
+.hero-lead{font-size:1.05rem;color:rgba(255,255,255,.58);line-height:1.8;margin-bottom:var(--sp-4);max-width:480px}
 .hero-actions{display:flex;gap:var(--sp-2);flex-wrap:wrap;align-items:center}
 
 /* BUTTONS */
@@ -756,6 +756,34 @@ footer{background:var(--c-surface);border-top:1px solid var(--c-border-2);color:
 
 
 .wm-logo-word{height:20px;width:auto;display:block}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+/* ── HERO SEARCH ───────────────────────────────────────── */
+.hero-search{position:relative;max-width:540px;margin-bottom:var(--sp-4)}
+.hs-field{display:flex;align-items:center;background:#fff;border-radius:var(--r-sm);padding:6px 6px 6px 16px;box-shadow:0 10px 30px rgba(0,0,0,.25);border:2px solid transparent;transition:border-color var(--ease),box-shadow var(--ease)}
+.hs-field:focus-within{border-color:var(--c-secondary);box-shadow:0 0 0 4px rgba(255,123,0,.25),0 10px 30px rgba(0,0,0,.25)}
+.hs-icon{color:var(--c-subtle);display:inline-flex;flex-shrink:0}
+.hs-field input{flex:1;min-width:0;border:none;outline:none;background:transparent;font-family:var(--font);font-size:.95rem;color:var(--c-ink);padding:10px 12px}
+.hs-field input::placeholder{color:var(--c-subtle)}
+.hs-field input::-webkit-search-cancel-button{cursor:pointer}
+.hs-btn{flex-shrink:0;background:var(--c-secondary);color:#fff;border:none;border-radius:6px;font-family:var(--font);font-weight:700;font-size:.875rem;padding:11px 20px;cursor:pointer;transition:background var(--ease)}
+.hs-btn:hover{background:var(--c-secondary-hover)}
+.ss-panel{position:absolute;left:0;right:0;top:calc(100% + 8px);background:#fff;border-radius:var(--r);box-shadow:0 20px 60px rgba(12,13,18,.28);border:1px solid var(--c-border);max-height:min(460px,60vh);overflow-y:auto;padding:var(--sp-1) 0;z-index:50}
+.ss-group{padding:6px 0}
+.ss-group+.ss-group{border-top:1px solid var(--c-border)}
+.ss-group-h{font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--c-muted);padding:6px 16px 4px}
+.ss-item{display:block;width:100%;text-align:left;background:none;border:none;padding:9px 16px;cursor:pointer;font-family:var(--font)}
+.ss-item:hover,.ss-item:focus-visible{background:var(--c-primary-tint);outline:none}
+.ss-item-title{display:flex;align-items:center;gap:8px;font-size:.9rem;font-weight:700;color:var(--c-ink);line-height:1.3}
+.ss-item-sub{display:block;font-size:.78rem;color:var(--c-muted);margin-top:2px}
+.ss-badge{flex-shrink:0;font-size:.58rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:var(--r-xs);background:var(--c-surface-2);color:var(--c-muted)}
+.ss-badge-closing-soon{background:#FEE4E2;color:#B42318}
+.ss-badge-opening-soon{background:var(--c-primary-tint);color:var(--c-primary)}
+.ss-more{display:inline-flex;align-items:center;gap:5px;background:none;border:none;padding:6px 16px 8px;font-family:var(--font);font-size:.8rem;font-weight:700;color:var(--c-secondary);cursor:pointer}
+.ss-more:hover,.ss-more:focus-visible{gap:9px;outline:none;text-decoration:underline}
+.ss-empty{padding:12px 16px}
+.ss-empty strong{display:block;font-size:.9rem;color:var(--c-ink);margin-bottom:4px}
+.ss-empty p{font-size:.8rem;color:var(--c-muted);line-height:1.5}
+@media(max-width:768px){.hero-search{max-width:none}.hs-btn{padding:11px 14px}}
 /* ── CONTENT STATES (rendered from data) ──────────────────── */
 .opp-card .opp-body{flex:1}
 .p-opp-desc{display:none;font-size:.9rem;color:var(--c-ink-2);line-height:1.65;margin-top:var(--sp-2)}
@@ -1205,6 +1233,16 @@ footer{background:var(--c-surface);border-top:1px solid var(--c-border-2);color:
         </div>
         <h1 class="t-display">Where steward<br>leaders <em class="accent">grow.</em></h1>
         <p class="hero-lead">Discover opportunities for leadership and professional growth, connect with fellow alumni, and stay engaged with the ATLAS community, wherever your journey as a steward leader takes you.</p>
+        <form class="hero-search" id="siteSearch" role="search" autocomplete="off">
+          <label class="sr-only" for="siteSearchInput">Search opportunities, activities and alumni stories</label>
+          <div class="hs-field">
+            <span class="hs-icon"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+            <input id="siteSearchInput" type="search" placeholder="Search scholarships, activities, stories…" aria-controls="siteSearchResults" aria-expanded="false" enterkeyhint="search"/>
+            <button type="submit" class="hs-btn">Search</button>
+          </div>
+          <div class="ss-panel" id="siteSearchResults" hidden></div>
+          <p class="sr-only" id="siteSearchStatus" role="status" aria-live="polite"></p>
+        </form>
         <div class="hero-actions">
           <button class="btn btn-blue" onclick="showPage('opportunities')">Explore Opportunities</button>
           <button class="btn btn-ghost-dark" onclick="showPage('stories')">Alumni Stories</button>
@@ -1652,6 +1690,7 @@ function fillGrid(grid,nodes){
   grid.dataset.count=nodes.length;
 }
 
+function oppSearchText(d){return [d.title,d.org,d.type,d.cat,d.location,d.summary,d.funding].concat(d.tags||[]).join(' ')}
 function sortedOpps(){
   var list=published(OPPS);
   var today=todayStart();
@@ -1691,7 +1730,7 @@ function oppCard(o,preview){
   card.appendChild(body);
   if(!preview){
     card.dataset.cat=d.cat||String(d.type||'').toLowerCase().replace(/s$/,'');
-    card.dataset.search=[d.title,d.org,d.type,d.location].concat(d.tags||[]).join(' ').toLowerCase();
+    card.dataset.search=withAliases(oppSearchText(d));
     var foot=mk('div','opp-foot');
     var dlText=o.dl?shortDate(o.dl):d.deadline;
     var dlLabel=!o.open?'Closed · '+dlText:(o.soon?(o.daysLeft===0?'Closes today':'Closes in '+o.daysLeft+' day'+(o.daysLeft===1?'':'s'))+' · '+dlText:(d.cardDeadline||'Deadline: '+dlText));
@@ -1806,6 +1845,133 @@ function renderContent(){
   document.querySelector('.metrics-inner').dataset.count=shown;
 }
 renderContent();
+
+/* ── SITE SEARCH (home hero) ─────────────────────────────
+   Searches published opportunities, activities and stories as you type.
+   Results are built with textContent only (no HTML from data).        */
+function normText(v){return String(v||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')}
+function withAliases(h){
+  /* short forms people type, added when the long form appears */
+  var SEARCH_ALIASES=[['united kingdom',' uk britain england'],['united states',' us usa america'],['philippines',' ph'],['phd',' doctorate doctoral'],['master',' masters graduate postgraduate']];
+  var n=normText(h);
+  SEARCH_ALIASES.forEach(function(a){if(n.indexOf(a[0])>=0)n+=a[1]});
+  return n;
+}
+function siteSearch(q){
+  var nq=normText(q).trim();
+  if(!nq)return null;
+  var tokens=nq.split(/\s+/);
+  function score(title,hay){
+    var t=normText(title),h=withAliases(hay);
+    for(var i=0;i<tokens.length;i++){if(h.indexOf(tokens[i])<0)return -1}
+    var sc=0;
+    if(t.indexOf(nq)===0)sc+=20;else if(t.indexOf(nq)>=0)sc+=12;
+    tokens.forEach(function(tok){if(t.indexOf(tok)>=0)sc+=3});
+    return sc;
+  }
+  var today=todayStart();
+  var opps=sortedOpps().map(function(o){
+    var d=o.d;
+    var sc=score(d.title,oppSearchText(d));
+    var badge=!o.open?'Closed':(o.soon?'Closing soon':(o.status==='Opening soon'?'Opening soon':''));
+    return {kind:'opp',id:o.id,title:d.title,sub:d.org,badge:badge,sc:sc,late:!o.open};
+  }).filter(function(r){return r.sc>=0});
+  var evs=sortedEvents().map(function(e){
+    var d=e.d,past=e.when<today;
+    var sc=score(d.title,[d.title,d.desc,d.location,d.format].concat(d.chips||[]).join(' '));
+    return {kind:'event',id:e.id,title:d.title,sub:shortDate(e.when)+' · '+d.location,badge:past?'Past':'',sc:sc,late:past};
+  }).filter(function(r){return r.sc>=0});
+  var stories=published(STORIES).map(function(s){
+    var d=s.d;
+    var sc=score(d.headline+' '+d.name,[d.headline,d.name,d.program,d.role,d.excerpt].join(' '));
+    return {kind:'story',id:s.id,title:d.headline,sub:d.name+(d.program?' · '+d.program:''),badge:'',sc:sc,late:false};
+  }).filter(function(r){return r.sc>=0});
+  function rank(list){return list.sort(function(a,b){return (a.late-b.late)||(b.sc-a.sc)})}
+  return {q:q.trim(),opps:rank(opps),evs:rank(evs),stories:rank(stories)};
+}
+function openSearchResult(r){
+  closeSiteSearch();
+  if(r.kind==='opp')openOpp(r.id);
+  else if(r.kind==='event')openModal(r.id);
+  else openStory(r.id);
+}
+function closeSiteSearch(){
+  var panel=document.getElementById('siteSearchResults');
+  if(!panel)return;
+  panel.hidden=true;
+  document.getElementById('siteSearchInput').setAttribute('aria-expanded','false');
+}
+function renderSiteSearch(){
+  var input=document.getElementById('siteSearchInput');
+  var panel=document.getElementById('siteSearchResults');
+  var status=document.getElementById('siteSearchStatus');
+  var res=siteSearch(input.value);
+  panel.textContent='';
+  if(!res){closeSiteSearch();status.textContent='';return}
+  var total=res.opps.length+res.evs.length+res.stories.length;
+  status.textContent=total?total+' result'+(total===1?'':'s')+' found':'No results';
+  if(!total){
+    var none=mk('div','ss-empty');
+    none.appendChild(mk('strong',null,'No matches for “'+res.q+'”'));
+    none.appendChild(mk('p',null,'Try a country, a field like “public policy”, or a word like “scholarship”.'));
+    panel.appendChild(none);
+  }
+  function group(label,list,limit,onAll){
+    if(!list.length)return;
+    var g=mk('div','ss-group');
+    g.appendChild(mk('p','ss-group-h',label+' ('+list.length+')'));
+    list.slice(0,limit).forEach(function(r){
+      var b=mk('button','ss-item');b.type='button';
+      var top=mk('span','ss-item-title',r.title);
+      if(r.badge){var bd=mk('span','ss-badge ss-badge-'+r.badge.toLowerCase().replace(/\s+/g,'-'),r.badge);top.appendChild(bd)}
+      b.appendChild(top);
+      b.appendChild(mk('span','ss-item-sub',r.sub));
+      b.addEventListener('click',function(){openSearchResult(r)});
+      g.appendChild(b);
+    });
+    if(list.length>limit&&onAll){
+      var more=mk('button','ss-more');more.type='button';
+      more.innerHTML=ARROW_SVG;
+      more.insertBefore(document.createTextNode('See all '+list.length+' '+label.toLowerCase()+' '),more.firstChild);
+      more.addEventListener('click',onAll);
+      g.appendChild(more);
+    }
+    panel.appendChild(g);
+  }
+  group('Opportunities',res.opps,5,function(){
+    closeSiteSearch();showPage('opportunities');
+    var s=document.getElementById('oppSearch');
+    var allPill=document.querySelector('.pill[data-cat="all"]');if(allPill)filterOpp(allPill,'all');
+    s.value=res.q;searchOpp(res.q);
+  });
+  group('Activities',res.evs,4,null);
+  group('Alumni Stories',res.stories,4,null);
+  panel.hidden=false;
+  input.setAttribute('aria-expanded','true');
+}
+(function(){
+  var form=document.getElementById('siteSearch');
+  if(!form)return;
+  var input=document.getElementById('siteSearchInput');
+  var panel=document.getElementById('siteSearchResults');
+  input.addEventListener('input',renderSiteSearch);
+  var skipReopen=false;
+  input.addEventListener('focus',function(){if(skipReopen){skipReopen=false;return}if(input.value.trim())renderSiteSearch()});
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    renderSiteSearch();
+    var first=panel.querySelector('.ss-item');
+    if(first)first.focus();
+  });
+  form.addEventListener('keydown',function(e){
+    var items=[].slice.call(panel.querySelectorAll('.ss-item,.ss-more'));
+    var i=items.indexOf(document.activeElement);
+    if(e.key==='ArrowDown'&&!panel.hidden&&items.length){e.preventDefault();items[Math.min(i+1,items.length-1)].focus();}
+    else if(e.key==='ArrowUp'&&!panel.hidden&&items.length){e.preventDefault();if(i<=0)input.focus();else items[i-1].focus();}
+    else if(e.key==='Escape'&&!panel.hidden){e.preventDefault();e.stopPropagation();closeSiteSearch();if(document.activeElement!==input){skipReopen=true;input.focus();}}
+  });
+  document.addEventListener('click',function(e){if(!form.contains(e.target))closeSiteSearch()});
+})();
 
 /* PAGE NAV */
 function showPage(id){
@@ -1927,20 +2093,25 @@ function applyNow(){
 function filterOpp(el,cat){
   document.querySelectorAll('.pill').forEach(function(p){p.classList.remove('is-active');p.setAttribute('aria-pressed','false')});
   el.classList.add('is-active');el.setAttribute('aria-pressed','true');
-  var q=(document.getElementById('oppSearch').value||'').toLowerCase().trim();
+  var q=normText(document.getElementById('oppSearch').value).trim();
   document.querySelectorAll('.opp-card').forEach(function(c){
     var catOk=cat==='all'||c.dataset.cat===cat;
-    var searchOk=!q||c.dataset.search.includes(q);
+    var searchOk=oppMatches(c,q);
     c.style.display=(catOk&&searchOk)?'':'none';
   });
 }
+function oppMatches(card,q){
+  if(!q)return true;
+  var hay=card.dataset.search;
+  return q.split(/\s+/).every(function(tok){return hay.indexOf(tok)>=0});
+}
 function searchOpp(val){
-  var q=val.toLowerCase().trim();
+  var q=normText(val).trim();
   var activePill=document.querySelector('.pill.is-active');
   var cat=activePill&&activePill.dataset.cat?activePill.dataset.cat:'all';
   document.querySelectorAll('.opp-card').forEach(function(c){
     var catOk=cat==='all'||c.dataset.cat===cat;
-    var searchOk=!q||c.dataset.search.includes(q);
+    var searchOk=oppMatches(c,q);
     c.style.display=(catOk&&searchOk)?'':'none';
   });
 }
