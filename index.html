@@ -784,6 +784,17 @@ footer{background:var(--c-surface);border-top:1px solid var(--c-border-2);color:
 .ss-empty strong{display:block;font-size:.9rem;color:var(--c-ink);margin-bottom:4px}
 .ss-empty p{font-size:.8rem;color:var(--c-muted);line-height:1.5}
 @media(max-width:768px){.hero-search{max-width:none}.hs-btn{padding:11px 14px}}
+.hp-snap-head{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-2)}
+.hp-asof{font-size:.72rem;font-weight:600;color:var(--c-subtle);white-space:nowrap}
+.hp-num{flex-shrink:0;min-width:40px;font-family:var(--font-heading);font-size:2rem;font-weight:800;letter-spacing:-.04em;line-height:1}
+.hp-n-blue{color:var(--c-primary)}
+.hp-n-orange{color:var(--c-secondary)}
+.hp-n-green{color:#2D6E0F}
+.hero-panel .hp-snap{padding-left:var(--sp-4);padding-right:var(--sp-3);gap:var(--sp-2)}
+.hero-panel .hp-snap:hover{padding-left:calc(var(--sp-4) + 4px)}
+.hp-snap-head{padding-left:var(--sp-4);padding-right:var(--sp-3)}
+.hp-snap .hp-copy small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hp-lead{font-style:normal;font-weight:700;color:#B42318}
 /* ── CONTENT STATES (rendered from data) ──────────────────── */
 .opp-card .opp-body{flex:1}
 .p-opp-desc{display:none;font-size:.9rem;color:var(--c-ink-2);line-height:1.65;margin-top:var(--sp-2)}
@@ -1248,7 +1259,7 @@ footer{background:var(--c-surface);border-top:1px solid var(--c-border-2);color:
           <button class="btn btn-ghost-dark" onclick="showPage('stories')">Alumni Stories</button>
         </div>
       </div>
-      <nav class="hero-panel" aria-label="Quick navigation">
+      <nav class="hero-panel" id="heroPanel" aria-label="What's new on ATLAS Hub">
         <div class="hero-panel-head"><p>Navigate to</p></div>
         <a href="#" class="hp-row" onclick="showPage('opportunities');return false" aria-label="Opportunities">
           <div class="hp-icon hp-icon-opp" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 16 16" fill="none"><rect x="2" y="6" width="12" height="8" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M5 6V4.5a2.5 2.5 0 0 1 5 0V6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" fill="none"/></svg></div>
@@ -1798,6 +1809,68 @@ function setMetric(id,n,noun){
   box.querySelector('.metric-num').setAttribute('aria-label',n+' '+noun);
 }
 
+/* ── HERO SNAPSHOT ("what's new" panel) ─────────────────
+   Replaces the plain navigation rows with live counts from the data.
+   Rows with nothing to report are left out; if none remain, the
+   original navigation rows in the HTML stay as they are.            */
+function renderHeroSnapshot(opps,evs,stories){
+  var panel=document.getElementById('heroPanel');
+  if(!panel)return;
+  var today=todayStart();
+  var rows=[];
+  function listNames(list,max){
+    var names=list.slice(0,max).map(function(o){return o.d.title});
+    var rest=list.length-names.length;
+    return names.join(', ')+(rest>0?' and '+rest+' more':'');
+  }
+  var open=opps.filter(function(o){return o.open&&o.status==='Open'});
+  if(open.length){
+    var soon=open.filter(function(o){return o.soon}).sort(function(a,b){return a.daysLeft-b.daysLeft});
+    var lead=null,sub;
+    if(soon.length){
+      var maxD=soon[soon.length-1].daysLeft,minD=soon[0].daysLeft;
+      var when=maxD===0?'today':(minD===maxD?'in '+maxD+' day'+(maxD===1?'':'s'):'within '+maxD+' days');
+      lead=(soon.length===1?'1 closes ':soon.length+' close ')+when;
+      sub=listNames(soon,2);
+    } else sub='Scholarships, fellowships & programs';
+    rows.push({n:open.length,cls:'hp-n-blue',title:'Open opportunit'+(open.length===1?'y':'ies'),lead:lead,sub:sub,go:function(){showPage('opportunities')}});
+  }
+  var opening=opps.filter(function(o){return o.open&&o.status==='Opening soon'});
+  if(opening.length)rows.push({n:opening.length,cls:'hp-n-orange',title:'Opening soon',sub:listNames(opening,3),go:function(){showPage('opportunities')}});
+  var upcoming=evs.filter(function(e){return e.when>=today});
+  if(upcoming.length){
+    var nx=upcoming[0];
+    rows.push({n:upcoming.length,cls:'hp-n-orange',title:'Upcoming activit'+(upcoming.length===1?'y':'ies'),sub:'Next: '+nx.d.title+' · '+shortDate(nx.when),go:function(){openModal(nx.id)}});
+  }
+  if(stories.length){
+    var st=stories[0];
+    rows.push({n:stories.length,cls:'hp-n-green',title:'Alumni stor'+(stories.length===1?'y':'ies'),sub:'Latest: '+st.d.headline,go:stories.length===1?function(){openStory(st.id)}:function(){showPage('stories')}});
+  }
+  if(!rows.length)return;
+  panel.textContent='';
+  var head=mk('div','hero-panel-head hp-snap-head');
+  head.appendChild(mk('p',null,'On ATLAS Hub now'));
+  head.appendChild(mk('span','hp-asof','As of '+MONTHS[today.getMonth()].slice(0,3)+' '+today.getDate()));
+  panel.appendChild(head);
+  rows.forEach(function(r){
+    var a=mk('a','hp-row hp-snap');
+    a.href='#';
+    a.setAttribute('aria-label',r.n+' '+r.title+(r.lead?', '+r.lead:'')+'. '+r.sub);
+    a.addEventListener('click',function(e){e.preventDefault();r.go()});
+    a.appendChild(mk('span','hp-num '+r.cls,String(r.n)));
+    var copy=mk('div','hp-copy');
+    copy.appendChild(mk('strong',null,r.title));
+    var sm=mk('small');
+    if(r.lead){sm.appendChild(mk('em','hp-lead',r.lead));sm.appendChild(document.createTextNode(' · '));}
+    sm.appendChild(document.createTextNode(r.sub));
+    copy.appendChild(sm);
+    a.appendChild(copy);
+    var arr=mk('span','hp-arr');arr.setAttribute('aria-hidden','true');
+    arr.innerHTML='<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    a.appendChild(arr);
+    panel.appendChild(a);
+  });
+}
 function renderContent(){
   var today=todayStart();
 
@@ -1841,6 +1914,7 @@ function renderContent(){
   setMetric('metricEvents',evs.filter(function(e){
     return e.when.getFullYear()===today.getFullYear()&&e.when.getMonth()===today.getMonth();
   }).length,'activities this month');
+  renderHeroSnapshot(opps,evs,stories);
   var shown=document.querySelectorAll('.metrics-inner .metric:not([hidden])').length;
   document.querySelector('.metrics-inner').dataset.count=shown;
 }
