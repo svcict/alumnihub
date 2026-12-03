@@ -877,6 +877,32 @@ body.sheet-open{overflow:hidden}
 .sheet-results .ss-empty{padding:16px}
 @media(max-width:768px){body.kb-open .tabbar{display:none}}
 @media(max-width:768px){.hs-field input,.search-input{font-size:16px}}
+/* ── Sheet2 copy: supporting styles ───────────────────────── */
+.hero-title-rule{display:block;margin-bottom:var(--sp-3)}
+.hero-title{font-size:clamp(2.2rem,4.2vw,3.4rem);font-weight:800;letter-spacing:-.02em;line-height:1.04;color:#fff;margin-bottom:var(--sp-3)}
+.hero-lead-2{font-size:1rem;color:rgba(255,255,255,.75);line-height:1.65;margin-top:calc(-1 * var(--sp-2))}
+.cta-p-1{margin-bottom:var(--sp-2)!important}
+.page-hero-sub-2{margin-top:6px;font-size:.88rem;color:rgba(255,255,255,.58);max-width:640px}
+.page-hero-sub-lead{font-weight:700;color:rgba(255,255,255,.85)}
+.ev-section-intro{font-size:.92rem;color:var(--c-muted);line-height:1.6;margin:-6px 0 var(--sp-3);max-width:640px}
+.ev-filter{margin-bottom:var(--sp-5)}
+.ev-filter-empty{font-size:.9rem;color:var(--c-muted);padding:var(--sp-2) 0}
+.list-empty{margin-top:var(--sp-2)}
+.hl-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.hl-list li{position:relative;padding-left:20px;font-size:.92rem;line-height:1.5;color:var(--c-ink)}
+.hl-list li::before{content:'';position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--c-accent)}
+.share-story{margin-top:var(--sp-8);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:var(--sp-6);background:var(--c-surface);border:1px solid var(--c-border);border-radius:var(--r);padding:var(--sp-6)}
+.share-copy p{font-size:.95rem;color:var(--c-ink);line-height:1.7;margin-bottom:var(--sp-2)}
+.share-copy .t-overline{margin-bottom:var(--sp-1)}
+.share-h{font-size:1.8rem;margin-bottom:var(--sp-3)}
+.share-how{background:var(--c-surface-2);border-radius:var(--r);padding:var(--sp-4)}
+.share-how-h{font-size:.95rem;font-weight:700;color:var(--c-ink);line-height:1.5;margin-bottom:var(--sp-2)}
+.share-how-h a{color:var(--c-primary)}
+.share-how ul{margin:0 0 var(--sp-3);padding-left:1.1rem;color:var(--c-ink);font-size:.92rem;line-height:1.75}
+.share-btn{width:100%}
+.share-note{font-size:.8rem;color:var(--c-muted);line-height:1.55;margin-top:var(--sp-2)}
+@media(max-width:900px){.share-story{grid-template-columns:1fr;padding:var(--sp-4);gap:var(--sp-4)}}
+@media(max-width:768px){.share-h{font-size:1.5rem}}
 /* ── CONTENT STATES (rendered from data) ──────────────────── */
 .opp-card .opp-body{flex:1}
 .p-opp-desc{display:none;font-size:.9rem;color:var(--c-ink-2);line-height:1.65;margin-top:var(--sp-2)}
@@ -921,11 +947,11 @@ body.sheet-open{overflow:hidden}
 
 /* ── PAGE HERO BANNERS ──────────────────────────────────── */
 .page-hero{
-  position:relative;height:260px;
+  position:relative;min-height:260px;padding-top:var(--sp-10);
   overflow:hidden;display:flex;align-items:flex-end;
   background:var(--c-ink);
 }
-@media(max-width:768px){.page-hero{height:220px}}
+@media(max-width:768px){.page-hero{min-height:220px;padding-top:var(--sp-7)}}
 .page-hero-bg{
   position:absolute;inset:0;
   background-size:cover;background-position:center;
@@ -1254,7 +1280,7 @@ body.sheet-open{overflow:hidden}
       Welcome to<br>the ATLAS Hub.
     </h2>
     <p class="wm-sub" id="wm-sub-id">
-      Discover opportunities for leadership and professional growth, access learning and enrichment resources, and stay engaged with the ATLAS community.
+      Continue your journey as a steward leader through opportunities for personal and professional development, enrichment, mentorship, and meaningful engagement with fellow Ayala Foundation alumni.
     </p>
 
     <div class="wm-actions">
@@ -1323,12 +1349,10 @@ body.sheet-open{overflow:hidden}
     <div class="hero-overlay" aria-hidden="true"></div>
     <div class="hero-inner">
       <div>
-        <div class="hero-eyebrow" aria-hidden="true">
-          <span class="hero-eyebrow-line"></span>
-          <span class="hero-eyebrow-text">ATLAS Alumni Network</span>
-        </div>
-        <h1 class="sr-only">ATLAS Hub: where steward leaders grow</h1>
-        <p class="hero-lead">Discover opportunities for leadership and professional growth, connect with fellow alumni, and stay engaged with the ATLAS community, wherever your journey as a steward leader takes you.</p>
+        <span class="hero-eyebrow-line hero-title-rule" aria-hidden="true"></span>
+        <h1 class="hero-title">ATLAS Alumni Network</h1>
+        <p class="hero-lead">ATLAS brings together alumni of Ayala Foundation’s programs, nurturing a community committed to stewardship, and nation-building.</p>
+        <p class="hero-lead hero-lead-2">Through opportunities, enrichment, and mentorship, ATLAS supports alumni in realizing their full potential, fostering meaningful collaborations, and contributing to the development of thriving communities.</p>
         <form class="hero-search" id="siteSearch" role="search" autocomplete="off">
           <label class="sr-only" for="siteSearchInput">Search opportunities, activities and alumni stories</label>
           <div class="hs-field">
@@ -1348,17 +1372,17 @@ body.sheet-open{overflow:hidden}
         <div class="hero-panel-head"><p>Navigate to</p></div>
         <a href="#" class="hp-row" onclick="showPage('opportunities');return false" aria-label="Opportunities">
           <div class="hp-icon hp-icon-opp" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 16 16" fill="none"><rect x="2" y="6" width="12" height="8" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M5 6V4.5a2.5 2.5 0 0 1 5 0V6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" fill="none"/></svg></div>
-          <div class="hp-copy"><strong>Opportunities</strong><small>Scholarships, fellowships &amp; programs</small></div>
+          <div class="hp-copy"><strong>Opportunities</strong><small>Access opportunities for personal, professional, and leadership development.</small></div>
           <span class="hp-arr" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </a>
         <a href="#" class="hp-row" onclick="showPage('events');return false" aria-label="Activities">
           <div class="hp-icon hp-icon-act" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="11" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M5 2v2M11 2v2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><line x1="2" y1="7" x2="14" y2="7" stroke="currentColor" stroke-width="1.3"/></svg></div>
-          <div class="hp-copy"><strong>Activities</strong><small>Sessions, summits &amp; gatherings</small></div>
+          <div class="hp-copy"><strong>Activities</strong><small>Engage in enrichment, mentorship, and alumni gatherings.</small></div>
           <span class="hp-arr" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </a>
         <a href="#" class="hp-row" onclick="showPage('stories');return false" aria-label="Stories">
           <div class="hp-icon hp-icon-stories" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 16 16" fill="none"><path d="M3 2h10a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H6l-3 2V3a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg></div>
-          <div class="hp-copy"><strong>Alumni Stories</strong><small>Meet graduates making an impact</small></div>
+          <div class="hp-copy"><strong>Alumni Stories</strong><small>Discover stories of excellence, stewardship, and social impact.</small></div>
           <span class="hp-arr" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
         </a>
       </nav>
@@ -1425,13 +1449,14 @@ body.sheet-open{overflow:hidden}
   <section class="cta-section" aria-labelledby="home-cta-h">
     <div class="cta-wrap">
       <p class="cta-over">Join the Network</p>
-      <h2 class="cta-h" id="home-cta-h">Your next chapter starts here.</h2>
-      <p class="cta-p">ATLAS Hub brings together alumni committed to leadership and community impact. Access opportunities, connect with peers, and advance shared prosperity.</p>
+      <h2 class="cta-h" id="home-cta-h">Continue your journey with ATLAS.</h2>
+      <p class="cta-p cta-p-1">Be part of a growing community of Ayala Foundation alumni committed to lifelong learning, leadership excellence, and nation-building.</p>
+      <p class="cta-p">Stay connected, learn from fellow alumni, and explore opportunities to contribute meaningfully to your respective sectors and communities.</p>
       <div class="cta-btns">
-        <a class="btn btn-white" href="mailto:atlas@ayalafoundation.org?subject=Alumni%20info%20update&amp;body=Name%3A%0AATLAS%20program%20and%20batch%3A%0ACurrent%20role%20and%20organization%3A%0ACity%20%2F%20country%3A%0ABest%20way%20to%20reach%20me%3A%0A">Update your alumni info</a>
+        <a class="btn btn-white" href="https://form.jotform.com/afialumni/2026-alumni-database" target="_blank" rel="noopener noreferrer">Update Your Alumni Information</a>
         <button class="btn btn-ghost-dark" onclick="showPage('opportunities')">Browse Opportunities</button>
       </div>
-      <p class="cta-note">Opens an email to the ATLAS team. Keeping your details current means we can reach you with opportunities and invitations.</p>
+      <p class="cta-note">Keep your alumni information updated to receive relevant opportunities, invitations, and updates from the ATLAS community.</p>
     </div>
   </section>
 </div>
@@ -1446,9 +1471,10 @@ body.sheet-open{overflow:hidden}
     <div class="page-hero-overlay"></div>
     <div class="page-hero-overlay-accent"></div>
     <div class="page-hero-content">
-      <span class="page-hero-over">Browse</span>
+      <span class="page-hero-over">Opportunity</span>
       <h1 class="page-hero-title">Opportunities</h1>
-      <p class="page-hero-sub">Curated scholarships, fellowships, and programs selected for ATLAS alumni.</p>
+      <p class="page-hero-sub">Access curated opportunities that support your continued personal, professional, and leadership development.</p>
+      <p class="page-hero-sub page-hero-sub-2">Through ATLAS and its network of partners, discover scholarships, fellowships, leadership programs, grants, and other opportunities that enable you to pursue excellence, broaden your perspectives, and contribute to society.</p>
     </div>
   </div>
 
@@ -1458,19 +1484,23 @@ body.sheet-open{overflow:hidden}
 
         <div class="search-wrap" role="search">
           <span class="search-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.4"/><path d="M11 11l3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>
-          <input class="search-input" type="search" id="oppSearch" placeholder="Search by title, type, or organisation…" aria-label="Search opportunities" oninput="searchOpp(this.value)"/>
+          <input class="search-input" type="search" id="oppSearch" placeholder="Search by title, category, or organization…" aria-label="Search opportunities" oninput="searchOpp(this.value)"/>
         </div>
 
         <div class="filter-bar" role="group" aria-label="Filter by type">
           <button class="pill is-active" data-cat="all" onclick="filterOpp(this,'all')">All</button>
           <button class="pill" data-cat="scholarship" onclick="filterOpp(this,'scholarship')">Scholarships</button>
           <button class="pill" data-cat="fellowship" onclick="filterOpp(this,'fellowship')">Fellowships</button>
-          <button class="pill" data-cat="leadership" onclick="filterOpp(this,'leadership')">Leadership</button>
-          <button class="pill" data-cat="grant" onclick="filterOpp(this,'grant')">Grants &amp; Prizes</button>
-          <button class="pill" data-cat="conference" onclick="filterOpp(this,'conference')">Conferences</button>
+          <button class="pill" data-cat="leadership" onclick="filterOpp(this,'leadership')">Leadership Programs</button>
+          <button class="pill" data-cat="grant" onclick="filterOpp(this,'grant')">Grants and Awards</button>
+          <button class="pill" data-cat="conference" onclick="filterOpp(this,'conference')">Conferences and Forums</button>
+          <button class="pill" data-cat="professional" onclick="filterOpp(this,'professional')">Professional Development</button>
+          <button class="pill" data-cat="career" onclick="filterOpp(this,'career')">Career Opportunities</button>
+          <button class="pill" data-cat="volunteerism" onclick="filterOpp(this,'volunteerism')">Volunteerism</button>
         </div>
 
         <div class="card-grid" id="oppGrid" role="list"></div>
+        <div class="empty-state list-empty" id="oppEmpty" hidden><strong>No opportunities here yet</strong><p>Nothing in this category matches right now. New opportunities are added regularly, so check back soon or try another category.</p></div>
       </div>
     </div>
   </div>
@@ -1496,7 +1526,7 @@ body.sheet-open{overflow:hidden}
             <div class="info-row"><div class="info-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 7.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" stroke="currentColor" stroke-width="1.2"/><path d="M7 1C4.24 1 2 3.24 2 6c0 3.5 5 7 5 7s5-3.5 5-7c0-2.76-2.24-5-5-5z" stroke="currentColor" stroke-width="1.2"/></svg></div><div><p class="info-label">Location</p><p class="info-val" id="d-location"></p></div></div>
             <div class="info-row"><div class="info-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1" y="4" width="12" height="8" rx="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M4.5 4V3a2.5 2.5 0 0 1 5 0v1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></div><div><p class="info-label">Funding</p><p class="info-val" id="d-funding"></p></div></div>
             <div class="info-tags" id="d-tags"></div>
-            <button class="info-cta" id="d-cta" onclick="applyNow()" aria-label="Apply — opens in new tab">Apply Now</button>
+            <button class="info-cta" id="d-cta" onclick="applyNow()" aria-label="Learn more and apply — opens in new tab">Learn More &amp; Apply</button>
             <button type="button" class="info-share" onclick="shareCurrent(this)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="12" cy="3.5" r="2" stroke="currentColor" stroke-width="1.4"/><circle cx="4" cy="8" r="2" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12.5" r="2" stroke="currentColor" stroke-width="1.4"/><path d="M5.8 7l4.4-2.5M5.8 9l4.4 2.5" stroke="currentColor" stroke-width="1.4"/></svg><span class="share-label" aria-live="polite">Share this opportunity</span></button>
           </div>
         </aside>
@@ -1515,9 +1545,11 @@ body.sheet-open{overflow:hidden}
     <div class="page-hero-overlay"></div>
     <div class="page-hero-overlay-accent"></div>
     <div class="page-hero-content">
-      <span class="page-hero-over">Calendar</span>
+      <span class="page-hero-over">Enrichment and Alumni Engagement</span>
       <h1 class="page-hero-title">Activities</h1>
-      <p class="page-hero-sub">Sessions, forums, and gatherings for ATLAS alumni — online and in person.</p>
+      <p class="page-hero-sub page-hero-sub-lead">Leadership is a lifelong journey.</p>
+      <p class="page-hero-sub page-hero-sub-2">Through enrichment sessions, learning circles, mentorship, and alumni gatherings, ATLAS provides spaces for continuous learning, cross-sectoral collaboration, and meaningful engagement.</p>
+      <p class="page-hero-sub page-hero-sub-2">Connect with fellow alumni, learn from leaders across generations and sectors, and strengthen your capacities to lead and serve your communities.</p>
     </div>
   </div>
 
@@ -1532,11 +1564,21 @@ body.sheet-open{overflow:hidden}
     </div>
 
     <div id="ev-list">
+      <div class="filter-bar ev-filter" role="group" aria-label="Filter activities by type">
+        <button class="pill is-active" data-evcat="all" aria-pressed="true" onclick="filterEv(this,'all')">All</button>
+        <button class="pill" data-evcat="enrichment" aria-pressed="false" onclick="filterEv(this,'enrichment')">Enrichment</button>
+        <button class="pill" data-evcat="mentorship" aria-pressed="false" onclick="filterEv(this,'mentorship')">Mentorship</button>
+        <button class="pill" data-evcat="engagement" aria-pressed="false" onclick="filterEv(this,'engagement')">Alumni Engagement</button>
+      </div>
       <h2 class="ev-section-h">Upcoming</h2>
+      <p class="ev-section-intro">Explore upcoming opportunities for learning, collaboration, and engagement with the ATLAS community.</p>
       <div class="ev-grid" id="evUpcoming" role="list"></div>
+      <p class="ev-filter-empty" id="evUpcomingNone" hidden>No upcoming activities of this type yet.</p>
       <div id="evPastWrap" hidden>
         <h2 class="ev-section-h">Past activities</h2>
+        <p class="ev-section-intro">Revisit initiatives that bring our alumni together in the spirit of learning, stewardship, and shared purpose.</p>
         <div class="ev-grid" id="evPast" role="list"></div>
+        <p class="ev-filter-empty" id="evPastNone" hidden>No past activities of this type.</p>
       </div>
     </div>
 
@@ -1566,15 +1608,39 @@ body.sheet-open{overflow:hidden}
     <div class="page-hero-overlay"></div>
     <div class="page-hero-overlay-accent"></div>
     <div class="page-hero-content">
-      <span class="page-hero-over">Alumni Stories</span>
+      <span class="page-hero-over">Stewardship in Action</span>
       <h1 class="page-hero-title">Alumni Stories</h1>
-      <p class="page-hero-sub">Meet graduates making an impact across industries and communities.</p>
+      <p class="page-hero-sub">Across sectors, generations, and communities, Ayala Foundation alumni continue to pursue excellence and contribute to the lives of their fellow Filipinos.</p>
+      <p class="page-hero-sub page-hero-sub-2">Through Alumni Stories, ATLAS recognizes the diverse journeys, achievements, and contributions of its alumni, celebrating how they translate their learning and experiences into meaningful action.</p>
+      <p class="page-hero-sub page-hero-sub-2">Discover how our alumni embody stewardship, demonstrate leadership in their respective fields, and contribute to nation-building.</p>
     </div>
   </div>
 
   <div id="story-list">
     <div class="container"><div class="section-pad" style="padding-top:var(--sp-8)">
       <div class="story-grid" id="storyGrid" role="list"></div>
+      <section class="share-story" aria-labelledby="share-story-h">
+        <div class="share-copy">
+          <p class="t-overline">Celebrate Excellence. Inspire Stewardship.</p>
+          <h2 class="share-h" id="share-story-h">Share Your Alumni Story</h2>
+          <p>We celebrate the diverse journeys of Ayala Foundation alumni and their contributions to their respective sectors and communities.</p>
+          <p><strong>Have stories you would like to share?</strong></p>
+          <p>We invite you to share your story with the ATLAS community. You may also nominate a fellow alumnus whose journey reflects excellence, stewardship, and a commitment to creating positive change.</p>
+          <p>Through these stories, we hope to inspire fellow alumni, foster meaningful connections, and highlight the collective contributions of our alumni community to nation-building.</p>
+        </div>
+        <div class="share-how">
+          <p class="share-how-h">Send your story to <a href="mailto:atlas@ayalafoundation.org">atlas@ayalafoundation.org</a> with the following details:</p>
+          <ul>
+            <li>Full name</li>
+            <li>Ayala Foundation program and batch or year</li>
+            <li>Current organization or affiliation, if applicable</li>
+            <li>Brief description of your story, achievement, or initiative</li>
+            <li>Relevant photos and supporting links, if available</li>
+          </ul>
+          <a class="btn btn-blue share-btn" href="mailto:atlas@ayalafoundation.org?subject=Alumni%20story%20for%20ATLAS%20Hub&amp;body=Full%20name%3A%0AAyala%20Foundation%20program%20and%20batch%20or%20year%3A%0ACurrent%20organization%20or%20affiliation%20(if%20applicable)%3A%0ABrief%20description%20of%20the%20story%2C%20achievement%2C%20or%20initiative%3A%0A%0A(Attach%20relevant%20photos%20and%20add%20supporting%20links%2C%20if%20available.)%0A">Email your story</a>
+          <p class="share-note">The ATLAS team will coordinate with you for additional information and the necessary consent prior to publication.</p>
+        </div>
+      </section>
     </div></div>
   </div>
 
@@ -1586,7 +1652,7 @@ body.sheet-open{overflow:hidden}
       <figure class="story-hero"><img id="s-img" src="" alt=""/><figcaption class="story-hero-meta"><p class="story-hero-batch" id="s-batch"></p><h2 class="story-hero-headline" id="s-headline"></h2><p class="story-hero-name" id="s-name"></p><p class="story-hero-role" id="s-role"></p></figcaption></figure>
       <div class="detail-layout">
         <div class="story-prose" id="s-body"></div>
-        <aside aria-label="Impact statistics"><div class="stat-card"><h4>Impact Highlights</h4><div id="s-stats"></div></div></aside>
+        <aside aria-label="Impact highlights"><div class="stat-card"><h4>Impact Highlights</h4><div id="s-stats"></div></div></aside>
       </div>
     </div></div>
   </div>
@@ -1598,10 +1664,11 @@ body.sheet-open{overflow:hidden}
   <section class="cta-section" aria-labelledby="sub-cta-h">
     <div class="cta-wrap">
       <p class="cta-over">Join the Network</p>
-      <h2 class="cta-h" id="sub-cta-h">Your next chapter starts here.</h2>
-      <p class="cta-p">ATLAS Hub connects alumni with opportunities, peers, and resources to deepen their impact.</p>
-      <div class="cta-btns"><a class="btn btn-white" href="mailto:atlas@ayalafoundation.org?subject=Alumni%20info%20update&amp;body=Name%3A%0AATLAS%20program%20and%20batch%3A%0ACurrent%20role%20and%20organization%3A%0ACity%20%2F%20country%3A%0ABest%20way%20to%20reach%20me%3A%0A">Update your alumni info</a><button class="btn btn-ghost-dark" onclick="showPage('home')">Back to Home</button></div>
-      <p class="cta-note">Opens an email to the ATLAS team. Keeping your details current means we can reach you with opportunities and invitations.</p>
+      <h2 class="cta-h" id="sub-cta-h">Continue your journey with ATLAS.</h2>
+      <p class="cta-p cta-p-1">Be part of a growing community of Ayala Foundation alumni committed to lifelong learning, leadership excellence, and nation-building.</p>
+      <p class="cta-p">Stay connected, learn from fellow alumni, and explore opportunities to contribute meaningfully to your respective sectors and communities.</p>
+      <div class="cta-btns"><a class="btn btn-white" href="https://form.jotform.com/afialumni/2026-alumni-database" target="_blank" rel="noopener noreferrer">Update Your Alumni Information</a><button class="btn btn-ghost-dark" onclick="showPage('home')">Back to Home</button></div>
+      <p class="cta-note">Keep your alumni information updated to receive relevant opportunities, invitations, and updates from the ATLAS community.</p>
     </div>
   </section>
 </div>
@@ -1679,6 +1746,8 @@ body.sheet-open{overflow:hidden}
 </button>
 
 <script>
+/* remembered before any link clean-up, so visitors arriving from a link skip the welcome pop-up */
+var ARRIVED_WITH_LINK=!!location.hash;
 var OPPS={
   schwarzman:{draft:true,title:'Schwarzman Scholars',summary:'A fully-funded master\u2019s program developing the next generation of global leaders.',thumb:'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=700&q=75&auto=format&fit=crop',org:'Tsinghua University \u00b7 Beijing, China',type:'Scholarships',deadline:'September 9, 2026',duration:'One academic year (12 months)',location:'Beijing, China',funding:'Fully funded \u2014 tuition, room, board, flights, stipend',applyUrl:'https://www.schwarzmanscholars.org/admissions/',tags:['Global Leadership','Fully Funded','Postgraduate'],heroImg:'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=1200&q=80&auto=format&fit=crop',gallery:['https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600&q=75&auto=format&fit=crop'],body:'<p>Schwarzman Scholars is a fully-funded, one-year master\u2019s degree and leadership program at Tsinghua University in Beijing, China. At the heart of the program are world-renowned advisers, a rigorous and innovative study of global affairs, and hands-on exploration of Chinese culture and commerce.</p><p>The program develops the next generation of global leaders who will build trust and understanding between China and the rest of the world. Fellows are selected based on leadership potential, academic distinction, and the capacity to serve as a bridge between cultures and institutions.</p>'},
   adenauer:{draft:true,title:'Adenauer Young Leaders Program',summary:'Structured program for emerging Southeast Asian leaders focused on governance and regional cooperation.',thumb:'https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=700&q=75&auto=format&fit=crop',org:'Konrad Adenauer Stiftung',type:'Fellowships',deadline:'March 15, 2026',duration:'10-month structured program',location:'Germany and Southeast Asia',funding:'Fully covered \u2014 travel, accommodation, and program costs',applyUrl:'https://www.kas.de',tags:['Southeast Asia','Governance','Civil Society'],heroImg:'https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=1200&q=80&auto=format&fit=crop',gallery:['https://images.unsplash.com/photo-1529070538774-1843cb3265df?w=600&q=75&auto=format&fit=crop','https://images.unsplash.com/photo-1556761175-4b46a572b786?w=600&q=75&auto=format&fit=crop'],body:'<p>The Adenauer Young Leaders Program is a structured fellowship for emerging public leaders in Southeast Asia. Organized by the Konrad Adenauer Stiftung, the program brings together 25\u201330 participants for a rigorous, 10-month journey spanning workshops, study tours, and mentorship sessions.</p><p>Participants engage with senior practitioners in governance, civil society, and private sector leadership, with particular focus on democratic governance, rule of law, and sustainable development within the ASEAN context.</p>'},
@@ -1715,8 +1784,8 @@ var OPPS={
 };
 
 var EVENTS={
-  summit:{title:'Annual Alumni Summit',calTitle:'Alumni Summit',short:'The flagship gathering of the ATLAS network \u2014 keynotes, working sessions, and community dialogue across batches.',date:'June 20, 2025',time:'8:00 AM \u2013 6:00 PM',location:'Manila, Philippines',format:'In-Person',desc:'The flagship gathering of the ATLAS network \u2014 featuring keynotes, working group sessions, and community dialogue across all batches. This full-day summit brings together alumni from across the Philippines and the region to share impact stories, build connections, and co-create the next chapter of the network.',chips:['In-Person','Leadership'],url:'#'},
-  masterclass:{title:'Masterclass: Adaptive Leadership',calTitle:'Masterclass',short:'A practitioner-led session on leading through ambiguity, drawing from case studies in governance and organizational change.',date:'July 8, 2025',time:'2:00 PM \u2013 4:30 PM',location:'Online (Zoom)',format:'Online',desc:'A practitioner-led session on leading through ambiguity \u2014 drawing from real case studies in governance and organizational change. Led by senior ATLAS faculty and alumni practitioners from across sectors.',chips:['Online','Masterclass'],url:'#'},
+  summit:{cat:'engagement',title:'Annual Alumni Summit',calTitle:'Alumni Summit',short:'The flagship gathering of the ATLAS network \u2014 keynotes, working sessions, and community dialogue across batches.',date:'June 20, 2025',time:'8:00 AM \u2013 6:00 PM',location:'Manila, Philippines',format:'In-Person',desc:'The flagship gathering of the ATLAS network \u2014 featuring keynotes, working group sessions, and community dialogue across all batches. This full-day summit brings together alumni from across the Philippines and the region to share impact stories, build connections, and co-create the next chapter of the network.',chips:['In-Person','Leadership'],url:'#'},
+  masterclass:{cat:'enrichment',title:'Masterclass: Adaptive Leadership',calTitle:'Masterclass',short:'A practitioner-led session on leading through ambiguity, drawing from case studies in governance and organizational change.',date:'July 8, 2025',time:'2:00 PM \u2013 4:30 PM',location:'Online (Zoom)',format:'Online',desc:'A practitioner-led session on leading through ambiguity \u2014 drawing from real case studies in governance and organizational change. Led by senior ATLAS faculty and alumni practitioners from across sectors.',chips:['Online','Masterclass'],url:'#'},
   forum:{draft:true,title:'Community Impact Forum',date:'July 22, 2025',time:'9:00 AM \u2013 5:00 PM',location:'Cebu City + Online',format:'Hybrid',desc:'Alumni share lessons from community development work across Luzon, Visayas, and Mindanao, with open discussion and Q&A. A hybrid forum enabling participation from across the country.',chips:['In-Person','Also Online'],url:'#'},
   panel:{draft:true,title:'Career Pathways Panel',date:'August 5, 2025',time:'6:00 PM \u2013 8:00 PM',location:'Online (Zoom)',format:'Online',desc:'Senior alumni discuss career transitions across sectors \u2014 civil society, government, private sector, and social enterprise \u2014 and offer guidance for emerging steward leaders navigating big career decisions.',chips:['Online','Networking'],url:'#'},
   workshop:{draft:true,title:'Social Enterprise Workshop',date:'August 18, 2025',time:'9:00 AM \u2013 4:00 PM',location:'Makati City, Philippines',format:'In-Person',desc:'A structured, hands-on workshop covering venture design, impact measurement, and sustainable revenue models for social enterprises. Participants work in teams on real case challenges.',chips:['In-Person','Workshop'],url:'#'},
@@ -1724,7 +1793,7 @@ var EVENTS={
 };
 
 var STORIES={
-  emmanuel:{program:'AYL - ATLAS 2021',excerpt:'Mirus is the founder of the ASEAN Youth Advocates Network (AYAN), reaching over 350,000 young people across 10 Southeast Asian countries through leadership programs, advocacy campaigns, and regional dialogues.',headline:'ATLAS Alum Emmanuel Mirus Ponon Named to Forbes 30 Under 30 Asia 2026',name:'Emmanuel Mirus Ponon',batch:'Batch 2021',role:'Director of Community Partnerships \u2022 Nonprofit',img:'ayl2021.jpg',stats:[{v:'350,000+',l:'Young people reached'},{v:'10',l:'Southeast Asian countries'},{v:'Forbes 2026',l:'30 Under 30 Asia'}],body:'<p>The ATLAS community proudly celebrates Emmanuel Mirus Ponon (ATLAS \u2013 AYL 2021) for being named to the Forbes 30 Under 30 Asia 2026 list under the Social Impact category.</p><p>Mirus is the founder of the ASEAN Youth Advocates Network (AYAN), an organization that empowers young people across Southeast Asia to participate in policymaking, peacebuilding, and sustainable development. Through leadership programs, advocacy campaigns, and regional dialogues, AYAN has reached over 350,000 young people across 10 Southeast Asian countries, helping amplify youth voices in platforms such as ASEAN, APEC, TEDx, and the United Nations.</p><p>His recognition reflects the growing influence of young leaders who are creating meaningful impact beyond their immediate communities by building bridges across sectors, countries, and generations.</p><p>As a member of the ATLAS network, Mirus embodies the spirit of steward leadership through his commitment to empowering fellow young people and creating spaces for collaboration, dialogue, and action. His journey serves as an inspiring reminder of the power of youth leadership in shaping a more inclusive, sustainable, and interconnected future.</p><p>Congratulations, Mirus, on this remarkable achievement. The ATLAS community celebrates this milestone with you and looks forward to seeing your continued impact across the region.</p>'},
+  emmanuel:{program:'AYL - ATLAS 2021',readLabel:'Read His Story',excerpt:'Through youth advocacy, volunteerism, and collective action, Mirus Ponon demonstrates how steward leadership can empower young Filipinos to contribute meaningfully to their communities.',headline:'Mirus Ponon: Advancing Youth Empowerment Through Steward Leadership',name:'Emmanuel Mirus Ponon',batch:'Batch 2021',role:'Director of Community Partnerships \u2022 Nonprofit',img:'ayl2021.jpg',highlights:['Champions youth empowerment and meaningful youth participation.','Advances volunteerism and community engagement.','Fosters collaboration among young leaders in support of social development.'],body:'<p>For Mirus Ponon, leadership is an opportunity to serve others and create spaces for young people to realize their potential.</p><p>Through his work in youth advocacy and volunteerism, Mirus champions meaningful youth participation and encourages young Filipinos to take an active role in addressing the challenges faced by their communities.</p><p>His journey demonstrates the importance of collaboration, collective action, and empowering others in advancing sustainable and meaningful change.</p><p>As a member of the Ayala Young Leaders alumni community, Mirus continues to embody the values of stewardship and societal responsibility, translating his commitment to service into initiatives that empower fellow Filipinos.</p><p>His story is a testament to how young leaders can leverage their capacities, experiences, and networks to contribute to nation-building.</p>'},
   maria:{draft:true,headline:'From Grassroots to 10,000 Farmers',name:'Maria Santos',batch:'Batch 2021',role:'Founder, Social Enterprise',img:'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=1200&q=80&auto=format&fit=crop',stats:[{v:'10,000+',l:'Farm households served'},{v:'3',l:'Provinces reached'},{v:'2021',l:'Year founded'}],body:'<p>When Maria Santos returned from her ATLAS experience, she brought with her a clear conviction: that the market failures affecting smallholder farmers in Eastern Visayas were solvable \u2014 but only if someone was willing to build the infrastructure no one else had.</p><blockquote>\u201cThe farmers I grew up around weren\u2019t poor because they didn\u2019t work hard. They were poor because the system wasn\u2019t built for them.\u201d</blockquote><p>Over the next three years, Maria built Bukid Connect \u2014 a cooperative digital platform that aggregates smallholder supply, connects farmers directly to institutional buyers, and provides real-time price transparency across three provinces. Today, the platform serves over 10,000 agricultural households and has helped participating farmers increase their average net income by 40% within the first two seasons of joining the cooperative.</p>'},
   jose:{draft:true,headline:'Open-Source Learning for 300 Schools',name:'Jose Reyes',batch:'Batch 2019',role:'Education Technologist',img:'https://images.unsplash.com/photo-1531545514256-b1400bc00f31?w=1200&q=80&auto=format&fit=crop',stats:[{v:'300+',l:'Public schools reached'},{v:'15,000+',l:'Students supported'},{v:'Open Source',l:'License model'}],body:'<p>Jose Reyes had a simple question: why do learning materials designed for urban, Tagalog-speaking students get distributed to classrooms in Bukidnon where children speak Binukid at home?</p><p>That question became Gabay \u2014 an open-source adaptive learning system that teachers can customize for their language context, subject area, and classroom size. It has now been voluntarily deployed in over 300 public schools across Mindanao.</p><blockquote>\u201cWe didn\u2019t want to build something that required a budget line. We wanted to build something that spread because it worked.\u201d</blockquote>'},
   ana:{draft:true,headline:'Restoring 120 Hectares of Coastline',name:'Ana Cruz',batch:'Batch 2020',role:'Environmental Program Director',img:'https://images.unsplash.com/photo-1544717302-de2939b7ef71?w=1200&q=80&auto=format&fit=crop',stats:[{v:'7',l:'Provinces spanned'},{v:'500+',l:'Community volunteers'},{v:'120 ha',l:'Coastline restored'}],body:'<p>Ana Cruz began her environmental work in a single barangay in Samar. Four years later, the network she built \u2014 Dagat Natin \u2014 is the largest youth-led mangrove restoration initiative in Southeast Asia.</p><blockquote>\u201cRestoration is easy to start. Sustaining it for decades requires community ownership \u2014 not just community participation.\u201d</blockquote><p>To date, Dagat Natin chapters have restored approximately 120 hectares of coastal mangrove habitat across seven provinces, and the model is being studied by the DENR as a potential framework for national scaling.</p>'},
@@ -1882,6 +1951,7 @@ function sortedEvents(){
 function evCard(e,preview){
   var d=e.d,p=preview?'p-ev-':'ev-';
   var card=asCard(mk('article',preview?'p-ev-card':'ev-card'),d.title,function(){openModal(e.id)});
+  if(d.cat)card.dataset.evcat=d.cat;
   if(e.past)card.classList.add('is-past');
   var date=mk('div',p+'date');
   date.appendChild(mk('span',p+'day',String(e.when.getDate()).padStart(2,'0')));
@@ -1914,7 +1984,7 @@ function storyCard(s,preview){
     if(d.program){by.appendChild(mk('span','story-byline-sep','·'));by.appendChild(mk('span','story-role',d.program));}
     card.appendChild(by);
     card.appendChild(mk('p','story-excerpt',d.excerpt||''));
-    var read=mk('span','story-read');read.setAttribute('aria-hidden','true');read.innerHTML='Read full story '+ARROW_SVG;
+    var read=mk('span','story-read');read.setAttribute('aria-hidden','true');read.innerHTML=(d.readLabel||'Read full story')+' '+ARROW_SVG;
     card.appendChild(read);
   }
   return card;
@@ -2181,6 +2251,15 @@ function renderSiteSearch(){
   document.addEventListener('click',function(e){if(!form.contains(e.target))closeSiteSearch()});
 })();
 
+/* Activities filter: Enrichment | Mentorship | Alumni Engagement */
+function filterEv(el,cat){
+  document.querySelectorAll('.ev-filter .pill').forEach(function(p){var on=p===el;p.classList.toggle('is-active',on);p.setAttribute('aria-pressed',String(on))});
+  [['evUpcoming','evUpcomingNone'],['evPast','evPastNone']].forEach(function(pair){
+    var cards=document.querySelectorAll('#'+pair[0]+' .ev-card'),shown=0;
+    cards.forEach(function(c){var ok=cat==='all'||c.dataset.evcat===cat;c.style.display=ok?'':'none';if(ok)shown++});
+    document.getElementById(pair[1]).hidden=!(cards.length&&!shown);
+  });
+}
 /* PAGE NAV */
 function showPage(id){
   PAGES.forEach(function(p){
@@ -2258,8 +2337,8 @@ function openOpp(id){
   document.getElementById('d-deadline').textContent=oppOpen?d.deadline:d.deadline+' (closed)';
   document.getElementById('d-chip').textContent=oppOpen?d.type:'Closed';
   var cta=document.getElementById('d-cta');
-  cta.textContent=canApply?'Apply Now':'Visit program website';
-  cta.setAttribute('aria-label',(canApply?'Apply':'Visit program website')+' \u2014 opens in new tab');
+  cta.textContent=canApply?'Learn More & Apply':'Visit program website';
+  cta.setAttribute('aria-label',(canApply?'Learn more and apply':'Visit program website')+' \u2014 opens in new tab');
   document.getElementById('d-duration').textContent=d.duration;
   document.getElementById('d-location').textContent=d.location;
   document.getElementById('d-funding').textContent=d.funding;
@@ -2299,7 +2378,7 @@ function applyNow(){
   if(activeOppUrl&&activeOppUrl!=='#')window.open(activeOppUrl,'_blank','noopener,noreferrer');
 }
 function filterOpp(el,cat){
-  document.querySelectorAll('.pill').forEach(function(p){p.classList.remove('is-active');p.setAttribute('aria-pressed','false')});
+  document.querySelectorAll('#page-opportunities .pill').forEach(function(p){p.classList.remove('is-active');p.setAttribute('aria-pressed','false')});
   el.classList.add('is-active');el.setAttribute('aria-pressed','true');
   var q=normText(document.getElementById('oppSearch').value).trim();
   document.querySelectorAll('.opp-card').forEach(function(c){
@@ -2307,21 +2386,32 @@ function filterOpp(el,cat){
     var searchOk=oppMatches(c,q);
     c.style.display=(catOk&&searchOk)?'':'none';
   });
+  updateOppEmpty();
 }
 function oppMatches(card,q){
   if(!q)return true;
   var hay=card.dataset.search;
   return q.split(/\s+/).every(function(tok){return hay.indexOf(tok)>=0});
 }
+function updateOppEmpty(){
+  var any=[].some.call(document.querySelectorAll('#oppGrid .opp-card'),function(c){return c.style.display!=='none'});
+  var box=document.getElementById('oppEmpty');
+  if(!box)return;
+  box.hidden=any;
+  var q=(document.getElementById('oppSearch').value||'').trim();
+  box.querySelector('strong').textContent=q?'No opportunities match \u201c'+q+'\u201d':'No opportunities here yet';
+  box.querySelector('p').textContent=q?'Try a different word, or choose \u201cAll\u201d to search every category.':'Nothing in this category matches right now. New opportunities are added regularly, so check back soon or try another category.';
+}
 function searchOpp(val){
   var q=normText(val).trim();
-  var activePill=document.querySelector('.pill.is-active');
+  var activePill=document.querySelector('#page-opportunities .pill.is-active');
   var cat=activePill&&activePill.dataset.cat?activePill.dataset.cat:'all';
   document.querySelectorAll('.opp-card').forEach(function(c){
     var catOk=cat==='all'||c.dataset.cat===cat;
     var searchOk=oppMatches(c,q);
     c.style.display=(catOk&&searchOk)?'':'none';
   });
+  updateOppEmpty();
 }
 
 /* EVENT MODAL */
@@ -2472,7 +2562,12 @@ function openStory(id){
   setSafeHTML(document.getElementById('s-body'),d.body);
   var sStats=document.getElementById('s-stats');
   sStats.textContent='';
-  d.stats.forEach(function(s){
+  if(d.highlights){
+    var ul=document.createElement('ul');ul.className='hl-list';
+    d.highlights.forEach(function(h){ul.appendChild(mk('li',null,h))});
+    sStats.appendChild(ul);
+  }
+  (d.stats||[]).forEach(function(s){
     var item=document.createElement('div');
     item.className='stat-item';
     var val=document.createElement('p');
@@ -3045,7 +3140,7 @@ document.addEventListener('keydown',function(e){
       // Show welcome modal after preloader fully exits — first visit only
       var seen=false;
       try{seen=localStorage.getItem('atlasWelcomeSeen')==='1';}catch(e){}
-      if(!seen&&!location.hash)showWelcomeModal();
+      if(!seen&&!ARRIVED_WITH_LINK)showWelcomeModal();
     });
   }
 
