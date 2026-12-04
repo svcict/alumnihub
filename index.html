@@ -963,6 +963,11 @@ body.sheet-open{overflow:hidden}
 .modal-rec-date{flex-shrink:0;min-width:48px;font-size:.78rem;font-weight:700;color:var(--c-secondary)}
 .modal-rec-title{font-size:.92rem;font-weight:700;color:var(--c-primary)}
 .modal-rec:hover .modal-rec-title,.modal-rec:focus-visible .modal-rec-title{text-decoration:underline}
+/* Opened opportunity or story: skip the page banner, show details straight away */
+#page-opportunities.detail-open .page-hero,#page-stories.detail-open .page-hero{display:none}
+.detail-open .detail-view .section-pad{padding-top:var(--sp-4)!important}
+.detail-view .detail-hero{height:clamp(180px,22vw,280px);margin-bottom:var(--sp-5)}
+@media(max-width:768px){.detail-view .detail-hero{height:200px}}
 /* ── CONTENT STATES (rendered from data) ──────────────────── */
 .opp-card .opp-body{flex:1}
 .p-opp-desc{display:none;font-size:.9rem;color:var(--c-ink-2);line-height:1.65;margin-top:var(--sp-2)}
@@ -2404,8 +2409,8 @@ function showPage(id){
     if(active)a.setAttribute('aria-current','page');
     else a.removeAttribute('aria-current');
   });
-  if(id!=='opportunities')resetOpp();
-  if(id!=='stories')resetStory();
+  resetOpp();   /* the menu always lands on a page's list, even from an opened item */
+  resetStory();
   var sub=document.getElementById('sub-cta');
   sub.style.display=(id!=='home')?'block':'none';
   document.getElementById('navLinks').classList.remove('is-open');
@@ -3003,6 +3008,17 @@ window.addEventListener('popstate',function(){
     /* rows are measured again when their page or list becomes visible */
     var pg=bar.closest('.page');if(pg)new MutationObserver(function(){setTimeout(update,50)}).observe(pg,{attributes:true,attributeFilter:['class']});
     ['opp-list','ev-list'].forEach(function(id){var el=document.getElementById(id);if(el&&el.contains(bar))new MutationObserver(function(){setTimeout(update,50)}).observe(el,{attributes:true,attributeFilter:['hidden','style']})});
+  });
+})();
+
+
+/* mark the page while a detail view is open (hides the banner) */
+(function(){
+  [['page-opportunities','opp-detail'],['page-stories','story-detail']].forEach(function(pr){
+    var pg=document.getElementById(pr[0]),dv=document.getElementById(pr[1]);
+    function sync(){pg.classList.toggle('detail-open',dv.classList.contains('is-active'))}
+    new MutationObserver(sync).observe(dv,{attributes:true,attributeFilter:['class']});
+    sync();
   });
 })();
 
