@@ -944,6 +944,25 @@ body.sheet-open{overflow:hidden}
   .metrics-inner[data-count="2"]{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .metric-num{font-size:clamp(1.75rem,9.5vw,2.2rem)}
 }
+/* ── Recommendations + closed section ───────────────────── */
+.recs{margin-top:var(--sp-8);padding-top:var(--sp-6);border-top:1px solid var(--c-border)}
+.recs-h{font-size:1.5rem;margin-bottom:var(--sp-4)}
+.recs-all{margin-top:var(--sp-4)}
+.closed-opps{margin-top:var(--sp-7);border-top:1px solid var(--c-border);padding-top:var(--sp-4)}
+.closed-opps[hidden]{display:none}
+.closed-opps summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;padding:10px 0;font-weight:800;font-size:1.05rem;color:var(--c-primary)}
+.closed-opps summary::-webkit-details-marker{display:none}
+.closed-opps summary::before{content:'';width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin-right:6px;transition:transform var(--ease);align-self:center}
+.closed-opps[open] summary::before{transform:rotate(45deg)}
+.closed-opps summary:focus-visible{outline:2px solid var(--c-primary);outline-offset:4px;border-radius:4px}
+.closed-note{font-size:.82rem;font-weight:500;color:var(--c-muted)}
+.closed-opps .card-grid{margin-top:var(--sp-3)}
+.modal-recs{margin-top:var(--sp-3);padding-top:var(--sp-3);border-top:1px solid var(--c-border)}
+.modal-recs-h{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--c-muted);margin-bottom:8px}
+.modal-rec{display:flex;align-items:baseline;gap:12px;width:100%;text-align:left;background:none;border:none;padding:8px 0;font-family:var(--font);cursor:pointer}
+.modal-rec-date{flex-shrink:0;min-width:48px;font-size:.78rem;font-weight:700;color:var(--c-secondary)}
+.modal-rec-title{font-size:.92rem;font-weight:700;color:var(--c-primary)}
+.modal-rec:hover .modal-rec-title,.modal-rec:focus-visible .modal-rec-title{text-decoration:underline}
 /* ── CONTENT STATES (rendered from data) ──────────────────── */
 .opp-card .opp-body{flex:1}
 .p-opp-desc{display:none;font-size:.9rem;color:var(--c-ink-2);line-height:1.65;margin-top:var(--sp-2)}
@@ -1348,6 +1367,10 @@ body.sheet-open{overflow:hidden}
       <p class="modal-desc" id="modalDesc"></p>
       <div class="modal-meta" id="modalMeta"></div>
       <div class="modal-chips" id="modalChips"></div>
+      <div class="modal-recs" id="modalRecs" hidden>
+        <p class="modal-recs-h">More activities</p>
+        <div id="modalRecsList"></div>
+      </div>
     </div>
     <div class="modal-foot">
       <button class="btn btn-outline" onclick="closeModal()">Close</button>
@@ -1547,6 +1570,10 @@ body.sheet-open{overflow:hidden}
         </a>
         <div class="card-grid" id="oppGrid" role="list"></div>
         <div class="empty-state list-empty" id="oppEmpty" hidden><strong>No opportunities here yet</strong><p>Nothing in this category matches right now. New opportunities are added regularly, so check back soon or try another category.</p><a class="empty-link" id="oppEmptyVol" href="https://volunteer.ayalafoundation.org" target="_blank" rel="noopener noreferrer" hidden>Go to the volunteer platform <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M5 2h7v7M12 2L5.5 8.5M10 9.5V12H2V4h2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+        <details class="closed-opps" id="oppClosed" hidden>
+          <summary><span id="oppClosedLabel">Closed opportunities</span><span class="closed-note">Deadlines that have passed, kept for reference</span></summary>
+          <div class="card-grid" id="oppClosedGrid" role="list"></div>
+        </details>
       </div>
     </div>
   </div>
@@ -1577,6 +1604,11 @@ body.sheet-open{overflow:hidden}
           </div>
         </aside>
       </div>
+      <section class="recs" id="oppRecs" aria-labelledby="oppRecsH" hidden>
+        <h2 class="recs-h" id="oppRecsH">You might also like</h2>
+        <div class="card-grid recs-grid" id="oppRecsGrid" role="list"></div>
+        <button type="button" class="empty-link recs-all" onclick="closeOpp()">Browse all opportunities <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 6h8M7 3l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </section>
     </div></div>
   </div>
 </div>
@@ -2106,12 +2138,66 @@ function renderHeroSnapshot(opps,evs,stories){
     panel.appendChild(a);
   });
 }
+
+/* ── RECOMMENDATIONS ─────────────────────────────────────
+   Under an opportunity: up to 3 others that are still open, ranked by
+   same category, shared tags and same location; topped up with the
+   soonest deadlines. In an activity pop-up: up to 3 other upcoming
+   activities, same category first.                                   */
+function recommendOpps(id){
+  var base=OPPS[id];if(!base)return [];
+  var tags=(base.tags||[]).map(normText);
+  var loc=normText(base.location);
+  var list=sortedOpps().filter(function(o){return o.id!==id&&o.open});
+  list.forEach(function(o,i){
+    var d=o.d,sc=0;
+    if(d.cat&&d.cat===base.cat)sc+=3;
+    (d.tags||[]).forEach(function(t){if(tags.indexOf(normText(t))>=0)sc+=2});
+    if(loc&&normText(d.location)===loc)sc+=2;
+    if(o.status==='Open')sc+=1;
+    o.recScore=sc;o.recOrder=i;
+  });
+  return list.sort(function(a,b){return (b.recScore-a.recScore)||(a.recOrder-b.recOrder)}).slice(0,3);
+}
+function renderOppRecs(id){
+  var box=document.getElementById('oppRecs');if(!box)return;
+  var recs=recommendOpps(id);
+  fillGrid(document.getElementById('oppRecsGrid'),recs.map(function(o){return oppCard(o,false)}));
+  box.hidden=!recs.length;
+}
+function renderEventRecs(id){
+  var box=document.getElementById('modalRecs');if(!box)return;
+  var base=EVENTS[id],today=todayStart();
+  var list=sortedEvents().filter(function(e){return e.id!==id&&e.when>=today});
+  list.sort(function(a,b){var sa=(base&&a.d.cat===base.cat)?0:1,sb=(base&&b.d.cat===base.cat)?0:1;return (sa-sb)||(a.when-b.when)});
+  var wrap=document.getElementById('modalRecsList');wrap.textContent='';
+  list.slice(0,3).forEach(function(e){
+    var b=mk('button','modal-rec');b.type='button';
+    b.appendChild(mk('span','modal-rec-date',MONTHS[e.when.getMonth()].slice(0,3)+' '+e.when.getDate()));
+    b.appendChild(mk('span','modal-rec-title',e.d.title));
+    b.addEventListener('click',function(){openModal(e.id)});
+    wrap.appendChild(b);
+  });
+  box.hidden=!list.length;
+}
+/* Closed section: hidden when nothing closed matches the current filter/search */
+function updateClosedSection(){
+  var det=document.getElementById('oppClosed');if(!det)return;
+  var cards=document.querySelectorAll('#oppClosedGrid .opp-card');
+  var shown=[].filter.call(cards,function(c){return c.style.display!=='none'}).length;
+  det.hidden=!shown;
+  document.getElementById('oppClosedLabel').textContent='Closed opportunities ('+shown+')';
+}
+
 function renderContent(){
   var today=todayStart();
 
   /* Opportunities */
   var opps=sortedOpps();
-  fillGrid(document.getElementById('oppGrid'),opps.map(function(o){return oppCard(o,false)}));
+  var openOpps=opps.filter(function(o){return o.open}),closedOpps=opps.filter(function(o){return !o.open});
+  fillGrid(document.getElementById('oppGrid'),openOpps.map(function(o){return oppCard(o,false)}));
+  fillGrid(document.getElementById('oppClosedGrid'),closedOpps.map(function(o){return oppCard(o,false)}));
+  updateClosedSection();
   /* Home: featured items still open, then other open items, then the rest */
   var homeOpps=opps.filter(function(o){return o.open&&o.d.featured});
   opps.forEach(function(o){if(homeOpps.length<3&&homeOpps.indexOf(o)<0&&o.open&&o.status==='Open')homeOpps.push(o)});
@@ -2404,6 +2490,7 @@ function openOpp(id){
     dGallery.appendChild(img);
   });
   activeOppUrl=d.applyUrl||'#';
+  renderOppRecs(id);
   document.getElementById('opp-list').hidden=true;
   document.getElementById('opp-detail').classList.add('is-active');
   window.scrollTo({top:0,behavior:'smooth'});
@@ -2438,6 +2525,7 @@ function oppMatches(card,q){
   return q.split(/\s+/).every(function(tok){return hay.indexOf(tok)>=0});
 }
 function updateOppEmpty(){
+  updateClosedSection();
   var any=[].some.call(document.querySelectorAll('#oppGrid .opp-card'),function(c){return c.style.display!=='none'});
   var box=document.getElementById('oppEmpty');
   if(!box)return;
@@ -2505,6 +2593,7 @@ function openModal(evId){
     visitLink.href=d.url;
     visitLink.setAttribute('aria-label','Visit '+d.title+' page \u2014 opens in new tab');
   }
+  renderEventRecs(evId);
   var icsBtn=document.getElementById('modalIcsBtn');
   var evDay=parseDate(d.date);
   icsBtn.style.display=(evDay&&evDay>=todayStart())?'':'none';
