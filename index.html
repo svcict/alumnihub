@@ -31,6 +31,7 @@
      --c-accent     #F0781E  Project Lobby orange: lines, dots, gradients, no text */
   --c-secondary:#B4530A;--c-secondary-hover:#8F420A;--c-secondary-tint:#FEF1E6;
   --c-accent:#F0781E;--c-accent-strong:#D0610F;
+  --c-impact:#FF7B00;   /* impact numbers (requested brand orange) */
   --c-ink:#1C3557;--c-ink-2:#1C3557;--c-muted:#3D5A80;--c-subtle:#5E7698;
   --c-navy:#041F3F;
   --c-bg:#F4F8FD;--c-surface:#FFFFFF;--c-surface-2:#EAF1FA;
@@ -131,7 +132,7 @@ h1,h2,h3,h4{font-family:var(--font-heading);font-weight:800;line-height:1.08;let
 .metric{padding:0 var(--sp-6);border-left:1px solid var(--c-border)}
 .metric:first-child{border-left:none;padding-left:0}
 .metric-num{font-size:clamp(2.2rem,3.5vw,3rem);font-weight:800;color:var(--c-ink);letter-spacing:-.05em;line-height:1;margin-bottom:var(--sp-1)}
-.metric-num .n{color:var(--c-accent-strong)}
+.metric-num .n{color:var(--c-impact)}
 .metric-label{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--c-muted);margin-bottom:var(--sp-1)}
 .metric-desc{font-size:.8rem;color:var(--c-subtle);line-height:1.45}
 
@@ -773,7 +774,7 @@ footer{background:var(--c-surface);border-top:1px solid var(--c-border-2);color:
   cursor:default;
 }
 .metric:hover{transform:translateY(-3px)}
-.metric:hover .metric-num{color:var(--c-accent-strong)!important}
+.metric:hover .metric-num{color:var(--c-impact)!important}
 .metric-num{transition:color .28s ease}
 
 
@@ -1461,7 +1462,7 @@ body.sheet-open{overflow:hidden}
   <section class="metrics-band" aria-label="Network at a glance">
     <div class="metrics-inner" role="list">
       <div class="metric" role="listitem">
-        <p class="metric-num" style="color:var(--c-accent-strong)" aria-label="4,000 plus alumni">
+        <p class="metric-num" style="color:var(--c-impact)" aria-label="4,000 plus alumni">
           <span class="count-up" data-target="4000" data-suffix="+">4,000+</span>
         </p>
         <p class="metric-label">Alumni</p>
