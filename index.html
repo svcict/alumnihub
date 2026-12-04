@@ -969,6 +969,13 @@ body.sheet-open{overflow:hidden}
 .detail-open .detail-view .section-pad{padding-top:var(--sp-4)!important}
 .detail-view .detail-hero{height:clamp(180px,22vw,280px);margin-bottom:var(--sp-5)}
 @media(max-width:768px){.detail-view .detail-hero{height:200px}}
+.hero-split{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:var(--sp-6);align-items:end}
+.submit-card{background:var(--c-surface-2);border-radius:var(--r);padding:var(--sp-4);box-shadow:0 16px 40px rgba(4,31,63,.25)}
+.submit-h{font-size:1rem;font-weight:700;line-height:1.5;color:var(--c-ink);margin-bottom:var(--sp-3)}
+.submit-h a{color:var(--c-primary);text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.submit-btn{width:100%}
+.submit-note{font-size:.8rem;line-height:1.55;color:var(--c-muted);margin-top:var(--sp-2)}
+@media(max-width:900px){.hero-split{grid-template-columns:1fr;gap:var(--sp-4)}.submit-card{max-width:460px}}
 /* ── CONTENT STATES (rendered from data) ──────────────────── */
 .opp-card .opp-body{flex:1}
 .p-opp-desc{display:none;font-size:.9rem;color:var(--c-ink-2);line-height:1.65;margin-top:var(--sp-2)}
@@ -1536,10 +1543,10 @@ body.sheet-open{overflow:hidden}
 <div class="page" id="page-opportunities" role="region" aria-label="Opportunities">
 
   <!-- Page hero banner -->
-  <div class="page-hero" aria-hidden="true">
-    <div class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1600&q=80&auto=format&fit=crop')"></div>
-    <div class="page-hero-overlay"></div>
-    <div class="page-hero-overlay-accent"></div>
+  <div class="page-hero">
+    <div aria-hidden="true" class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1600&q=80&auto=format&fit=crop')"></div>
+    <div class="page-hero-overlay" aria-hidden="true"></div>
+    <div class="page-hero-overlay-accent" aria-hidden="true"></div>
     <div class="page-hero-content">
       <span class="page-hero-over">Opportunity</span>
       <h1 class="page-hero-title">Opportunities</h1>
@@ -1624,16 +1631,23 @@ body.sheet-open{overflow:hidden}
 <div class="page" id="page-events" style="background:var(--c-surface-2)" role="region" aria-label="Activities">
 
   <!-- Page hero banner -->
-  <div class="page-hero" aria-hidden="true">
-    <div class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1600&q=80&auto=format&fit=crop')"></div>
-    <div class="page-hero-overlay"></div>
-    <div class="page-hero-overlay-accent"></div>
-    <div class="page-hero-content">
+  <div class="page-hero">
+    <div aria-hidden="true" class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=1600&q=80&auto=format&fit=crop')"></div>
+    <div class="page-hero-overlay" aria-hidden="true"></div>
+    <div class="page-hero-overlay-accent" aria-hidden="true"></div>
+    <div class="page-hero-content hero-split">
+      <div class="hero-split-text">
       <span class="page-hero-over">Enrichment and Alumni Engagement</span>
       <h1 class="page-hero-title">Activities</h1>
       <p class="page-hero-sub page-hero-sub-lead">Leadership is a lifelong journey.</p>
       <p class="page-hero-sub page-hero-sub-2">Through enrichment sessions, learning circles, mentorship, and alumni gatherings, ATLAS provides spaces for continuous learning, cross-sectoral collaboration, and meaningful engagement.</p>
       <p class="page-hero-sub page-hero-sub-2">Connect with fellow alumni, learn from leaders across generations and sectors, and strengthen your capacities to lead and serve your communities.</p>
+    </div>
+      <aside class="submit-card" aria-labelledby="submit-act-h">
+        <p class="submit-h" id="submit-act-h">Send your activities to <a href="mailto:atlas@ayalafoundation.org">atlas@ayalafoundation.org</a></p>
+        <a class="btn btn-blue submit-btn" href="mailto:atlas@ayalafoundation.org?subject=Activity%20for%20ATLAS%20Hub">Email your activity</a>
+        <p class="submit-note">The ATLAS team will coordinate with you before it is posted.</p>
+      </aside>
     </div>
   </div>
 
@@ -1687,10 +1701,10 @@ body.sheet-open{overflow:hidden}
 <div class="page" id="page-stories" role="region" aria-label="Alumni Stories">
 
   <!-- Page hero banner -->
-  <div class="page-hero" aria-hidden="true">
-    <div class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1600&q=80&auto=format&fit=crop')"></div>
-    <div class="page-hero-overlay"></div>
-    <div class="page-hero-overlay-accent"></div>
+  <div class="page-hero">
+    <div aria-hidden="true" class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1600&q=80&auto=format&fit=crop')"></div>
+    <div class="page-hero-overlay" aria-hidden="true"></div>
+    <div class="page-hero-overlay-accent" aria-hidden="true"></div>
     <div class="page-hero-content">
       <span class="page-hero-over">Stewardship in Action</span>
       <h1 class="page-hero-title">Alumni Stories</h1>
