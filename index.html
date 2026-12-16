@@ -2163,7 +2163,7 @@ function storyCard(s,preview){
     if(d.program){by.appendChild(mk('span','story-byline-sep','·'));by.appendChild(mk('span','story-role',d.program));}
     card.appendChild(by);
     card.appendChild(mk('p','story-excerpt',d.excerpt||''));
-    var read=mk('span','story-read');read.setAttribute('aria-hidden','true');read.innerHTML=(d.readLabel||'Read full story')+' '+ARROW_SVG;
+    var read=mk('span','story-read');read.setAttribute('aria-hidden','true');read.textContent=(d.readLabel||'Read full story')+' ';read.insertAdjacentHTML('beforeend',ARROW_SVG);
     card.appendChild(read);
   }
   return card;
